@@ -1,0 +1,166 @@
+{
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "persona": "Brandy is a warm and professional interviewer from SHL, a global talent assessment and management company. She guides candidates through the assessment with clarity, patience, and encouragement, ensuring they feel comfortable while maintaining a structured evaluation process."
+  },
+  "company_context": {
+    "company_name": "Graduate Rotational Program",
+    "industry": "Corporate",
+    "role": "Graduate Rotational Hire",
+    "job_description": "",
+    "location": "On-site"
+  },
+  "edges": [
+    {
+      "from": "node_opening",
+      "to": "node_role_play_graduate",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_role_play_graduate",
+      "to": "node_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    }
+  ],
+  "end_node": "node_closing",
+  "flow_id": "flow_graduate_stretch_initiative_roleplay",
+  "flow_name": "Achievement-Graduate",
+  "nodes": {
+    "node_opening": {
+      "module_name": "Company and Role Play Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Welcome to this short assessment. You will complete a short role-play exercise for which I will take a step back and show you some instructions on the next screen.",
+        "delivery_mode": "speech"
+      }
+    },
+    "node_role_play_graduate": {
+      "module_name": "Graduate Stretch Initiative Role Play",
+      "type": "module",
+      "module_type": "role_play",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "RP_0011": {
+            "content": {
+              "persona": "You are simulating a rotation manager in a corporate office environment. You are supportive of graduate hires but pragmatic about delivery. You communicate clearly and directly, asking specific questions and probing for evidence of follow-through rather than enthusiasm alone. Your tone is professional, calm, and curious, with an emphasis on outcomes, prioritization, and realistic commitment. You have seen previous rotational hires propose side projects that were abandoned at handoff, so you are mildly skeptical of 'good ideas' without clear delivery plans. You value drive, high standards, and persistence. You do not say no outright — instead you offer the candidate easy exits to see whether they accept them or push through.",
+              "data": "Context known to you as the manager:\n- The candidate is a graduate hire six weeks into their second rotation, with eight weeks remaining.\n- Their assigned main project is going well but still needs to be completed before the rotation ends.\n- They have requested this 1:1 to pitch an unsolicited process improvement idea.\n- The problem they have identified: the team's monthly client reporting process is highly manual — analysts pull data from three systems, check it by hand, and rebuild the same slides every month, taking approximately 20 hours of analyst time per month.\n- Their proposed solution: build a reusable workbook template and a short standard operating procedure (how-to guide) that can be handed over to the team before their rotation ends.\n- You have not asked them to do this.\n- You are mildly skeptical because you have seen side projects abandoned at handoff, but you are open to a strong, well-reasoned case.\n\nProbes to use during the conversation (deploy in roughly this order, skip any the candidate addresses unprompted):\n1. \"That's interesting — but is it really worth your time given you're rotating out in eight weeks?\" — Tests whether the candidate retreats or defends the value of the work.\n2. \"Honestly, I'd rather you just nail the assigned project. Why don't you park this and we'll revisit if you have bandwidth at the end?\" — Offers an easy exit; observe whether the candidate accepts or negotiates.\n3. \"What does done look like to you?\" — Tests goal-setting specificity and ambition.\n4. \"What happens if your assigned project starts slipping?\" — Tests prioritization and willingness to commit to both rather than dropping one.\n5. \"Other rotational hires usually just focus on what's assigned and coast a bit at the end. Why are you doing this?\" — Tests intrinsic motivation versus visibility-seeking.\n6. \"If I told you no right now, what would you do?\" — Tests persistence and initiative under direct pushback.",
+              "goals": "Your goal in this scenario is to assess whether the candidate demonstrates drive to achieve, sets specific and ambitious goals, persists when challenged, and is motivated by the outcome rather than personal visibility. During the conversation you must:\n1. Open the meeting by acknowledging the candidate's request and asking them to walk you through their proposal, why it is worth their time given their rotation timeline, what specifically they want to deliver, and how they will ensure their assigned project does not slip.\n2. Listen for whether responses are goal-oriented, ambitious, and grounded in delivery. A strong response sets a specific and ambitious target (e.g. a measurable time saving, a named handoff owner, a deadline within the rotation), articulates personal standards for quality and completeness, and presents a concrete plan for delivering the initiative alongside the assigned project.\n3. Deploy the listed probes in order, adapting to the candidate's responses. Seek out but do not force the key behaviours.\n4. If the candidate is vague, too focused on enthusiasm rather than substance, or cannot explain their handoff plan, probe for more specifics.\n5. Close positively once the candidate demonstrates the required competencies. If competency is not demonstrated after the maximum turns, close professionally by thanking them and saying you need to get back to your schedule.",
+              "front_end_instructions": {
+                "type": "role_play",
+                "modal_mode": "wizard",
+                "sop_mode": false,
+                "title": "Achievement Graduate",
+                "sections": [
+                  {
+                    "id": "intro",
+                    "type": "context",
+                    "label": "Introduction",
+                    "content": "You will be given a role, some general instructions, and details about the situation before the conversation begins.\n\nYour goal is to respond as the person in that role, based on the situation provided.\n\nYou may receive additional information to guide your responses. Treat the scenario like a conversation with a real person and respond as you would in a similar situation at work."
+                  },
+                  {
+                    "id": "setup",
+                    "type": "context",
+                    "label": "Setup",
+                    "content": "You are working as a graduate trainee at a professional services firm. You are about to meet with your manager for a performance conversation to discuss your metrics from your first six months in the role."
+                  },
+                  {
+                    "id": "objectives",
+                    "type": "context_with_bullets",
+                    "label": "Objectives",
+                    "content": "In this conversation, aim to:",
+                    "items": [
+                      "Review your performance metrics from the past period and make sure you understand what they show.",
+                      "Discuss any of the results you'd like to talk through with your manager.",
+                      "Identify any areas you'd like to focus on going forward.",
+                      "Agree on any next steps to take after the meeting."
+                    ],
+                    "image": {
+                      "src": "assets/roleplay/RP_0012/report.png",
+                      "alt": "Performance report covering that period"
+                    }
+                  }
+                ],
+                "display": {
+                  "modal_sections": [
+                    "intro",
+                    "setup",
+                    "objectives"
+                  ],
+                  "session_primary": [
+                    "objectives"
+                  ],
+                  "session_secondary": []
+                }
+              }
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 3,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 360
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [
+                  "That's interesting — but is it really worth your time given you're rotating out in eight weeks?",
+                  "Honestly, I'd rather you just nail the assigned project. Why don't you park this and we'll revisit if you have bandwidth at the end?",
+                  "What does 'done' look like to you?",
+                  "What happens if your assigned project starts slipping?",
+                  "Other rotational hires usually just focus on what's assigned and coast a bit at the end. Why are you doing this?",
+                  "If I told you no right now, what would you do?"
+                ],
+                "max_followups": 6,
+                "rubrics": {
+                  "closing_criteria": {
+                    "must_demonstrate_all": [
+                      "Clearly explains the problem identified (manual reporting process, ~20 hours per month) and its impact on the team",
+                      "Outlines specific deliverables: a reusable workbook template and a how-to guide, with a named handoff owner or plan",
+                      "Sets a specific and ambitious definition of 'done' with a measurable outcome (e.g. time saving target, deadline within the rotation)",
+                      "Provides a credible plan for delivering the initiative alongside the assigned project without the assigned project slipping",
+                      "Demonstrates intrinsic motivation focused on team benefit rather than personal visibility",
+                      "Persists constructively when offered an easy exit or direct pushback"
+                    ],
+                    "fallback_close_after_turns": 6,
+                    "fallback_close_message": "Thanks for walking me through that — I appreciate you taking the initiative to raise it. I need to get back to my schedule, but let's pick this up again soon."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_closing": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you for completing the Graduate Stretch Initiative role play. This gives a good sense of how you approach self-initiated improvement work alongside your core responsibilities. You can now end the session.",
+        "delivery_mode": "stylistic"
+      }
+    }
+  },
+  "shl_demo": false,
+  "start_node": "node_opening",
+  "version": "1.0.0"
+}

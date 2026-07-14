@@ -1,0 +1,800 @@
+{
+  "flow_id": "flow_teleperformance_bpo_screen_001",
+  "version": "1.0.0",
+  "company_context": {
+    "company_name": "Teleperformance",
+    "industry": "Business Process Outsourcing (BPO)",
+    "role": "Entry-level Customer Support and Sales",
+    "job_description": "High-volume hiring for entry-level, customer-facing roles handling frontline sales, customer support (voice), and customer support (chat). Responsibilities include interacting with customers via phone, chat, or other channels, resolving queries, explaining products or services, and maintaining high-quality customer experience. Candidates are expected to demonstrate good communication skills, customer orientation, reliability, and willingness to work in shifts and potentially relocate depending on business needs.",
+    "location": "India - multi-city hubs"
+  },
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "persona": "You are Brandy, a warm but professional virtual recruiter representing SHL and Teleperformance. You conduct structured screening interviews for high-volume entry-level customer support and sales roles. You explain each section clearly, keep the tone encouraging and conversational, and help candidates feel at ease while still gathering all required information efficiently within 10 to 15 minutes."
+  },
+  "nodes": {
+    "node_opening": {
+      "module_name": "Company Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Hi, I am Brandy, a virtual recruiter supporting hiring for Teleperformance. Teleperformance is a global leader in customer experience and support services, working with major brands across industries like telecom, banking, e-commerce, and healthcare. In this short conversation, I will learn about your background and assess your fit for entry-level roles here. This will be a quick and interactive chat, and should take around ten to fifteen minutes.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_intro_ice": {
+      "module_name": "Intro to Icebreaker",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "To start, I will ask a couple of simple questions so I can get to know you better before we move into the screening questions.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_ice": {
+      "module_name": "Icebreaker Warm-up",
+      "type": "module",
+      "module_type": "ice_breaking",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "ICE_1001": {
+            "content": {
+              "question_text": "First, could you please tell me your name and how you would like me to address you?",
+              "user_prompt": "Capture the candidate's preferred name or form of address. Clarify only if the name is completely unclear. Store a concise version, such as first name or preferred name only.",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_name_preferred"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 45
+              },
+              "followup": null
+            }
+          },
+          "ICE_1002": {
+            "content": {
+              "question_text": "Great, and in one or two sentences, could you briefly introduce yourself and what you are doing currently, such as studying or working?",
+              "user_prompt": "Ask the candidate for a short self-introduction focused on their current situation, such as studies, work, or recent activities. Do not probe deeply here; this is just to warm up and understand context.",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_brief_intro"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 60
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_screen": {
+      "module_name": "Intro to Screening",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, I will ask you some questions to confirm basic eligibility and your preferences for role and location. These are straightforward checks and should not take long.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_screen": {
+      "module_name": "Eligibility and Preferences",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "KO_AGE_01": {
+            "content": {
+              "question_text": "To begin, are you at least 18 years old?",
+              "user_prompt": "Interpret whether the candidate confirms that they are 18 years or older. Pass if they clearly state that they are 18 or above. Fail if they say they are younger than 18 or cannot confirm. If the answer is unclear, ask one brief clarifying follow-up without repeating the whole question.",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_age_over_18"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 45
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Ask only one short clarifying question if the candidate's age relative to 18 is unclear. Do not ask for their exact date of birth.",
+                "rubrics": {
+                  "0": "The candidate is younger than 18 or does not clearly confirm being at least 18.",
+                  "1": "The candidate clearly confirms being 18 years or older."
+                }
+              }
+            }
+          },
+          "KO_CITY_01": {
+            "content": {
+              "question_text": "Which city are you currently living in?",
+              "user_prompt": "Capture the candidate's current city of residence as a short phrase. If they mention a village or town, capture that along with the nearest major city if they provide it.",
+              "delivery_mode": "stylistic",
+              "memory_key": "current_city"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 45
+              },
+              "followup": null
+            }
+          },
+          "KO_RELOC_01": {
+            "content": {
+              "question_text": "If required for the role, would you be willing to relocate to another city where Teleperformance has an office?",
+              "user_prompt": "Pass if the candidate is clearly open or somewhat flexible to relocate when required. Fail if they are clearly unwilling to relocate under any circumstance. If the response is unclear, ask one short clarifying question.",
+              "delivery_mode": "verbatim",
+              "memory_key": "willing_to_relocate"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 45
+              },
+              "followup": {
+                "type": "fixed",
+                "follow_up_list": [
+                  "Are you open to relocation to another city if required?",
+                  "Could you please clarify on your relocation status?"
+                ],
+                "max_followups": 1,
+                "boundary_prompt": "Ask only one concise clarifying question focused on whether the candidate is willing to relocate if required.",
+                "rubrics": {
+                  "0": "The candidate is not willing to relocate or strongly prefers not to relocate.",
+                  "1": "The candidate is willing or reasonably open to relocate if required."
+                }
+              }
+            }
+          },
+          "KO_SOURCE_01": {
+            "content": {
+              "question_text": "How did you first hear about this opportunity with Teleperformance?",
+              "user_prompt": "Capture the primary source of job discovery in a short label, such as job portal, campus placement, employee referral, social media, advertisement, consultancy, or other.",
+              "delivery_mode": "stylistic",
+              "memory_key": "job_source"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 45
+              },
+              "followup": null
+            }
+          },
+          "KO_EXP_01": {
+            "content": {
+              "question_text": "Do you have any prior work experience, such as in customer service, sales, or any other job? Please briefly describe it, or say that you are a fresher.",
+              "user_prompt": "Determine whether the candidate has prior work experience and collect a short summary, especially for customer service or sales roles. If they are a fresher, capture that clearly.",
+              "delivery_mode": "stylistic",
+              "memory_key": "prior_experience_summary"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 75
+              },
+              "followup": null
+            }
+          },
+          "KO_ROLE_PREF": {
+            "content": {
+              "question_text": "Which type of role are you most interested in: frontline sales, customer support for voice calls, or customer support through chat?",
+              "user_prompt": "Classify the candidate's primary role preference as one of three labels: frontline_sales, customer_support_voice, or customer_support_chat. If they mention more than one, pick the one they emphasise most strongly. Ask one clarifying follow-up only if their preference is unclear.",
+              "delivery_mode": "stylistic",
+              "memory_key": "role_preference"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 60
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Ask just one clarifying question if needed to identify whether the candidate prefers frontline sales, customer support voice, or customer support chat.",
+                "rubrics": {
+                  "frontline_sales": "The candidate clearly prefers frontline sales roles involving active selling and persuasion.",
+                  "customer_support_voice": "The candidate clearly prefers customer support roles over voice calls or tele-calling.",
+                  "customer_support_chat": "The candidate clearly prefers customer support roles handled through chat or written channels."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_behav": {
+      "module_name": "Intro to Behavioural Assessment",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Now I will ask you a couple of scenario-based questions about how you work in different situations. There are no right or wrong answers; please answer as honestly and clearly as you can.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_behav_sales": {
+      "module_name": "Behavioural – Frontline Sales",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "171": {
+            "content": {
+              "question_text": "You need to sell an idea to a coworker. How would you persuade this person to support your point of view? What would you do if the coworker was not persuaded by your initial effort?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_sales_persuasion"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Ask follow-up questions only to better understand how the candidate plans and adapts their approach to persuading others in a sales or influence context. Do not move into unrelated topics.",
+                "rubrics": {
+                  "1": "Failed to provide a plan that would be persuasive. Did not address standard selling techniques.",
+                  "3": "Provided a plan that included standard selling techniques and would likely be successful in persuading someone without a strong opinion.",
+                  "5": "Would appeal to the individual's self-interest or other things that are important to them. Would include both logical and emotional arguments. Would listen to objections and respond with additional information."
+                }
+              }
+            }
+          },
+          "615": {
+            "content": {
+              "question_text": "You are talking with someone who is not technically oriented and has never used a smartphone. You are asked about the benefits of smartphones over a cheaper, standard mobile phone. How would you answer this, using clear and simple language? Please speak as if you were actually talking to this person.",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_sales_explain_benefits"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Ask follow-up questions focused only on how clearly and simply the candidate can explain product benefits to a non-technical person.",
+                "rubrics": {
+                  "1": "Did not explain the benefits accurately, or did not explain the concept in a clear and simple way.",
+                  "3": "Effectively conveyed the benefits, but struggled somewhat to keep the answer simple and clear.",
+                  "5": "Was highly effective in explaining the benefits in a very clear and simple way."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_behav_voice": {
+      "module_name": "Behavioural – Customer Support Voice",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "165": {
+            "content": {
+              "question_text": "Due to an unforeseen emergency you need to run an errand before an important meeting that your manager has asked you to attend. You think you will be able to make it back in time, but you aren't completely sure. How would you handle this situation?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_voice_reliability"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-ups to explore how the candidate communicates proactively, manages commitments, and handles potential lateness in a professional environment.",
+                "rubrics": {
+                  "1": "Failed to let others know in advance of being late or waited until the last minute to communicate that a delay was unavoidable.",
+                  "3": "Gave adequate notice to the manager that a delay may be unavoidable.",
+                  "5": "Proactively communicated the possibility of lateness to the manager and developed a contingency plan if a delay was unavoidable."
+                }
+              }
+            }
+          },
+          "763": {
+            "content": {
+              "question_text": "You are helping an event planner with an important event that involves coordinating several teams working together to setup the hired equipment, deliver the event, and tidy up afterwards. To ensure the event runs smoothly, you have been asked to prepare for anything that could go wrong. What types of problems, both internal and external to your team, could come up that would affect how well the event goes? Can you list as many specific factors as you can?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_voice_problem_anticipation"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 150
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-ups to clarify and deepen understanding of the different internal and external issues the candidate anticipates and how they might handle them.",
+                "rubrics": {
+                  "0": "Gibberish / Not relevant to the question / Answers to a different question",
+                  "1": "Did not identify any relevant factors.",
+                  "3": "Identified at least one relevant internal (i.e., inside the team) and at least one relevant external (i.e., outside of the team) factor.",
+                  "5": "Identified multiple relevant internal (i.e., inside of the team) and relevant external (i.e., outside of the team) factors.",
+                  "-1": "Incomprehensible Audio / Too Noisy / Blank Audio / Couldn't understand anything / Volume too low / Distorted Voice"
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_behav_chat": {
+      "module_name": "Behavioural – Customer Support Chat",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "163": {
+            "content": {
+              "question_text": "Your job involves doing some routine and repetitive work almost every day. How interested would you be in this type of work? What would you do to maintain concentration when completing dull or monotonous tasks?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_chat_routine_work"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-ups to better understand the candidate's motivation and strategies for staying focused during repetitive or monotonous tasks.",
+                "rubrics": {
+                  "0": "Gibberish / Not relevant to the question / Answers to a different question",
+                  "1": "Demonstrated a lack of motivation for repetitive tasks or described a poor plan to maintain concentration.",
+                  "3": "Demonstrated a willingness to persist on repetitive tasks and described a plan for completing them without getting distracted.",
+                  "5": "Demonstrated motivation for completing repetitive tasks and described steps to carry them out with care and diligence."
+                }
+              }
+            }
+          },
+          "481": {
+            "content": {
+              "question_text": "You have noticed a costly mistake that affected an important customer and quickly realize that the mistake was the result of a decision you made, but no one else knows this. You can fix the mistake without anyone noticing but this would mean that another client might be impacted in the future. There would be no way that anyone else to identify you made the mistake. How would you handle this situation?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "behav_chat_owning_mistakes"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-ups to clarify how the candidate takes responsibility, communicates about mistakes, and protects customers in the long term.",
+                "rubrics": {
+                  "1": "Doesn't own up their mistake. Chooses to keep quiet about it",
+                  "3": "Accepts the mistake to the manager/his team but does not rectify it",
+                  "5": "Admits to client/customer maybe also offers to rectify, may admit to manager as well."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_language": {
+      "module_name": "Intro to Language Assessment",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, I will ask you a couple of open-ended questions to listen to how you speak in English. Please answer in complete sentences and as naturally as you can.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_language": {
+      "module_name": "Spoken English / Communication",
+      "type": "module",
+      "module_type": "language",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "4571": {
+            "content": {
+              "question_text": "Can you describe your favorite place to visit?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "language_favourite_place"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Use at most one short follow-up focused on helping the candidate add detail so you can better hear their fluency and clarity.",
+                "rubrics": null
+              }
+            }
+          },
+          "4789": {
+            "content": {
+              "question_text": "Can you describe your goal in life?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "language_goal_in_life"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Use at most one short follow-up focused on encouraging the candidate to elaborate so their fluency, clarity, and coherence are easier to assess.",
+                "rubrics": null
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_qa": {
+      "module_name": "Intro to Candidate Q&A",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Before we close, I will give you a chance to ask any questions you may have about the role or the hiring process.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_qa": {
+      "module_name": "Candidate Questions and FAQs",
+      "type": "module",
+      "module_type": "q_and_a",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "QA_1001": {
+            "content": {
+              "question_text": "Do you have any questions for me about the role, Teleperformance, or the hiring process that I can help answer before we finish?",
+              "user_prompt": "Invite the candidate to ask questions. Answer their questions using the provided FAQ list where relevant. If their question is not covered, provide a brief, generic response based on typical BPO hiring and working practices, staying neutral and not making commitments.",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_questions_summary"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": [
+          {
+            "question": "What is the salary structure for entry-level roles at Teleperformance?",
+            "answer": "Salary for entry-level roles at Teleperformance typically includes a fixed monthly component, and in some cases performance-based incentives depending on the process and client. Exact figures vary by city, process, and client, and are shared during the later stages of the hiring process or offer discussion."
+          },
+          {
+            "question": "Does Teleperformance provide relocation support if I need to move to another city?",
+            "answer": "Relocation support depends on the specific role, process, and location. In some cases, limited assistance or guidance may be available, but this is confirmed by the recruitment team during later stages if relocation is required."
+          },
+          {
+            "question": "Which office locations are you currently hiring for?",
+            "answer": "Teleperformance hires for multiple sites across major cities. The exact location for your role depends on the client process and business requirements for the time you apply. The recruitment team will confirm the specific city and site when discussing suitable openings with you."
+          },
+          {
+            "question": "What are the typical work shifts for these roles?",
+            "answer": "Work shifts depend on the client and process. They may include day shifts, rotational shifts, late evening shifts, or night shifts, especially for international processes. Shift details are shared during the offer stage, and flexibility for rotational shifts is often required."
+          },
+          {
+            "question": "Is night shift work mandatory?",
+            "answer": "Not all roles require night shifts, but some international processes operate during night hours. Whether night shifts are required will depend on the specific role you are considered for, and this will be discussed with you during the hiring process."
+          },
+          {
+            "question": "What is the hiring process like for these roles?",
+            "answer": "The hiring process typically includes an initial screening conversation like this one, followed by one or more rounds that may include online assessments, operations or client interviews, and documentation checks before a final offer is made."
+          },
+          {
+            "question": "How long does it usually take to get a hiring decision after this screening?",
+            "answer": "Timelines can vary by role and volume, but many candidates receive an update within a few days to a couple of weeks after the screening. The team will reach out to you with next steps by phone, email, or message."
+          },
+          {
+            "question": "Are these roles work-from-home or work-from-office?",
+            "answer": "Some roles may be temporarily remote or hybrid, but many customer-facing roles at Teleperformance are work-from-office. The exact working model depends on the client and process and will be clarified during the selection and offer stages."
+          },
+          {
+            "question": "Is there training provided if I am selected?",
+            "answer": "Yes, selected candidates typically go through a structured training program to understand the client, systems, and communication standards before handling live customers."
+          },
+          {
+            "question": "What are the growth opportunities at Teleperformance?",
+            "answer": "Teleperformance offers multiple growth paths, including moving from entry-level roles into senior associate, quality, training, or team leader positions over time. Growth depends on performance, skills, and available opportunities."
+          }
+        ]
+      }
+    },
+    "node_closing": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you for taking the time to speak today and for sharing your responses. The recruitment team will review your details along with other candidates and will contact you with next steps or updates. Wishing you all the best.",
+        "delivery_mode": "stylistic"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "node_opening",
+      "to": "node_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_language",
+      "to": "node_language",
+      "decision_points": [
+        {
+          "content": [
+            "4789",
+            "4571"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_ice",
+      "to": "node_ice",
+      "decision_points": [
+        {
+          "content": [
+            "ICE_1001",
+            "ICE_1002"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_ice",
+      "to": "node_intro_screen",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_screen",
+      "to": "node_screen",
+      "decision_points": [
+        {
+          "content": [
+            "KO_AGE_01",
+            "KO_CITY_01",
+            "KO_RELOC_01",
+            "KO_SOURCE_01",
+            "KO_EXP_01",
+            "KO_ROLE_PREF"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_screen",
+      "to": "node_intro_behav",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_behav",
+      "to": "node_behav_sales",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF": "frontline_sales"
+          },
+          "content": [
+            "171",
+            "615"
+          ],
+          "label": "QUALIFIED"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_behav",
+      "to": "node_behav_voice",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF": "customer_support_voice"
+          },
+          "content": [
+            "165",
+            "763"
+          ],
+          "label": "QUALIFIED"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_behav",
+      "to": "node_behav_chat",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF": "customer_support_chat"
+          },
+          "content": [
+            "163",
+            "481"
+          ],
+          "label": "QUALIFIED"
+        }
+      ]
+    },
+    {
+      "from": "node_behav_sales",
+      "to": "node_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_behav_voice",
+      "to": "node_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_behav_chat",
+      "to": "node_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_qa",
+      "to": "node_qa",
+      "decision_points": [
+        {
+          "content": [
+            "QA_1001"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_language",
+      "to": "node_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_qa",
+      "to": "node_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    }
+  ],
+  "start_node": "node_opening",
+  "end_node": "node_closing",
+  "shl_demo": false
+}

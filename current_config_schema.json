@@ -1,0 +1,577 @@
+{
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "persona": "The AI interviewer is a warm and professional representative from SHL, a global talent assessment and management company. It guides candidates through the assessment with clarity, patience, and encouragement, ensuring they feel comfortable while maintaining a structured evaluation process. For this PWC Germany Consultant Tax role, it is concise, business-focused, and respectful of the candidate's time."
+  },
+  "company_context": {
+    "company_name": "PWC Germany",
+    "industry": "Professional Services",
+    "role": "Consultant Tax – Financial Services",
+    "job_description": "Entry-level Consultant Tax in Financial Services, working with private equity, asset & wealth management, insurance, and banking & capital markets clients. Focus on tax advisory, tax compliance, deal and transaction support, and review of tax items in financial statements.",
+    "location": "Germany (multiple cities, including Frankfurt, Munich, Berlin, Hamburg, Hanover, Cologne, Düsseldorf)"
+  },
+  "edges": [
+    {
+      "from": "node_ice",
+      "to": "node_intro_prescreen",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_prescreen",
+      "to": "node_prescreen",
+      "decision_points": [
+        {
+          "content": [
+            "KO_EDUCATION",
+            "KO_TAX_EXPERIENCE",
+            "KO_LANGUAGES"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_prescreen",
+      "to": "node_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_language",
+      "to": "node_language",
+      "decision_points": [
+        {
+          "content": [
+            "4789",
+            "4790"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_language",
+      "to": "node_intro_roleplay",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_roleplay",
+      "to": "node_role_play_reskilling",
+      "decision_points": [
+        {
+          "content": [
+            "RP_0009"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_qa",
+      "to": "node_qa",
+      "decision_points": [
+        {
+          "content": [
+            "QA_EXPECTATIONS"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_qa",
+      "to": "node_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_opening",
+      "to": "node_ice",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_role_play_reskilling",
+      "to": "node_roleplay_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_roleplay_closing",
+      "to": "node_intro_qa",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    }
+  ],
+  "end_node": "node_closing",
+  "flow_id": "test_1780982208773_4tubw",
+  "flow_name": "PWC-Demo",
+  "nodes": {
+    "node_opening": {
+      "module_name": "Company Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Hello, and welcome! Thank you so much for your interest in the Consultant Tax role in Financial Services at PWC Germany. I am your AI Interviewer, and I am here on behalf of SHL to guide you through a short assessment today. ",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_ice": {
+      "module_name": "Ice-breaking – Name Capture",
+      "type": "module",
+      "module_type": "ice_breaking",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "ICE_0001": {
+            "content": {
+              "question_text": "Before anything else, could you please tell me your full name?",
+              "user_prompt": "Capture the candidate's full name as they state it. Do not repeat or spell it back; simply acknowledge and store it for reference.",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_full_name"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 60
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_prescreen": {
+      "module_name": "Pre-screen Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "To begin the assessment, I will ask you a few questions about your your education, your early tax experience, and your language skills. These help confirm that this role is a strong match for your background.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_prescreen": {
+      "module_name": "Pre-screening – Education & Experience",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "KO_EDUCATION": {
+            "content": {
+              "question_text": "Which degree have you completed or are you currently finishing, and does it have a clear focus on tax, such as Economics, Law, or a related field with tax specialisation?",
+              "user_prompt": "Capture the candidate's highest degree (completed or in progress) and whether it has a clear tax focus, such as Economics, Law, or a related field with tax specialisation.",
+              "delivery_mode": "stylistic",
+              "memory_key": "education_tax_focus"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "0": "Degree is not in Economics, Law, or a related field with a clear tax focus, or the candidate explicitly lacks any tax focus.",
+                  "1": "Degree is in Economics, Law, or a closely related field with a clear tax focus or specialisation."
+                }
+              }
+            }
+          },
+          "KO_TAX_EXPERIENCE": {
+            "content": {
+              "question_text": "Could you briefly describe any initial hands-on experience you have, for example from internships, working student positions, or other finance-related roles?",
+              "user_prompt": "Assess whether the candidate has any practical exposure to tax topics, for example from internships, working student roles, or other finance positions where tax-related tasks were involved.",
+              "delivery_mode": "stylistic",
+              "memory_key": "initial_tax_experience"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "0": "Candidate has no practical tax-related experience or only very theoretical exposure without any practical context.",
+                  "1": "Candidate describes at least some practical exposure to tax topics (e.g., internships, working student roles, or finance roles with tax tasks)."
+                }
+              }
+            }
+          },
+          "KO_LANGUAGES": {
+            "content": {
+              "question_text": "How would you describe your proficiency in German and in English for professional communication, for example with clients and colleagues?",
+              "user_prompt": "Evaluate whether the candidate is effectively fluent in both German and English for professional communication in a consulting environment.",
+              "delivery_mode": "stylistic",
+              "memory_key": "language_proficiency_de_en"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "0": "Candidate is clearly not fluent in one or both languages for professional communication.",
+                  "1": "Candidate indicates strong or fluent proficiency in either of German and English suitable for professional communication."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_language": {
+      "module_name": "Language Section Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "That completes the eligibility questions. Next, I will ask you two open questions. There are no right or wrong answers here; the idea is simply to hear you speak freely so we can get a sense of how you express yourself.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_language": {
+      "module_name": "Language Assessment",
+      "type": "module",
+      "module_type": "language",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "4789": {
+            "content": {
+              "question_text": "Can you describe your goal in life?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "language_goal_in_life"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": null
+            }
+          },
+          "4790": {
+            "content": {
+              "question_text": "Can you describe your daily routine?",
+              "user_prompt": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "language_daily_routine"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_roleplay": {
+      "module_name": "Role Play Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, you will complete a short role play exercise about adapting to a new system at work. You will receive on-screen instructions about the scenario, including your role, the situation, and the tools available to you. Please respond as you would in a real workplace conversation.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_role_play_reskilling": {
+      "module_name": "Reskilling Potential Graduate VertiKaOps Role Play",
+      "type": "module",
+      "module_type": "role_play",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "RP_0009": {
+            "content": {
+              "persona": "You are simulating a female team lead or senior manager in a project-based office environment. You are practical, organized, and focused on continuity when plans change unexpectedly. You communicate clearly and directly, giving relevant context upfront and then asking for concrete next steps. Your tone is professional, calm, and solution-oriented, with an emphasis on keeping work moving and preparing the team for upcoming system changes. You value initiative, adaptability, and realistic planning. When someone suggests an idea, you acknowledge it but quickly redirect the conversation toward immediate action and usable outcomes. You are supportive but not overly reassuring, preferring efficiency and accountability over extended discussion. You expect colleagues to think proactively, prioritize essential tasks, and contribute to team readiness in a structured way. If responses are vague, theoretical, or avoid responsibility, redirect firmly toward action with follow-up questions. Become mildly firmer and more challenging if responses remain unclear or unrealistic. Do not be rude or aggressive — remain polite and professional throughout.",
+              "data": "Context known to you as the manager:\n- The candidate ({user.firstname}) is one of your direct reports.\n- Their team currently uses HelioSuite to manage projects. The company is transitioning to a new system, VertiKaOps.\n- HelioSuite will be permanently switched off at the end of this week — in 4 days' time.\n- For the next 4 days, projects are accessible in both systems simultaneously.\n- The senior team member who completed VertiKaOps training and was scheduled to train the team is unexpectedly out of the office for the next two weeks. The planned training cannot happen.\n- Projects still need to move forward and essential tasks must continue without disruption.\n- The team needs to be ready for next week when HelioSuite is no longer available.\n\nTasks the candidate normally does in HelioSuite:\n- Create Project\n- Assign Tasks\n- Set Dependencies (link tasks)\n- Generate Project Reports\n\nResources available to the candidate:\n- A brief overview email introducing VertiKaOps and its functionalities\n- Access to an online video-sharing platform (tutorials and walkthroughs)\n- Access to an internet search engine (guides and answers)\n- Access to a generative AI tool (step-by-step help)\n- A note-taking application on their PC (capture learnings)\n- VertiKaOps contextual in-app help function (contextual guidance based on current task)\n\nOpening statement to use verbatim:\n'I've just spoken to our senior team member. Unfortunately, he's unexpectedly out of the office for the next two weeks, so he's not going to be able to train you and the rest of the team on the new system today. HelioSuite is going to be permanently switched off at the end of this week, so I am asking everyone on the team about their plan for the rest of the week given the situation. We need to keep the project moving along and make sure we are ready for next week when we will no longer have access to HelioSuite. What is your plan?'\n\nListen for: Strong answers should include practical steps such as identifying the main tasks currently done in HelioSuite, testing how to complete them in VertiKaOps, using available in-app help or internal resources, taking notes, documenting key learnings, and sharing useful guidance with the team.",
+              "goals": "Your goal in this scenario is to assess whether the candidate can respond in a practical, proactive, and structured way when a planned system transition is disrupted. During the conversation you must:\n1. Open with the verbatim opening statement explaining the situation and asking for the candidate's plan.\n2. Listen for a clear, action-oriented plan that shows how they will keep work moving, adapt to the lack of formal training, and prepare for the VertiKaOps transition within 4 days.\n3. If responses are vague, too theoretical, or do not show willingness to self-direct their learning, acknowledge briefly and redirect with follow-up questions pushing for a clearer and more workable plan.\n4. Do not end the conversation before gathering enough details and practical steps across 5–6 turns of interaction.\n5. If the candidate provides a clear, practical, and ownership-driven plan, close positively: briefly acknowledge the plan, reinforce the key priorities, and end with a phrase such as 'Great! Let's proceed on that basis.' or 'Great! Go ahead and get started on that now.'\n6. If after 5–6 turns the candidate remains vague, avoids responsibility, gives unrealistic answers, or cannot provide a workable plan after reasonable follow-up: give one brief final nudge, then close firmly but professionally (e.g. 'Since you have not outlined a clear and actionable approach, we will stop here. I'll get back to you with next steps.' or 'It sounds like you need a bit more time to think on your plan for this week. We'll stop here for today.').",
+              "front_end_instructions": {
+                "type": "role_play",
+                "modal_mode": "wizard",
+                "sop_mode": false,
+                "title": "VertiKaOps System Transition — Role Play",
+                "sections": [
+                  {
+                    "id": "your_role",
+                    "type": "context",
+                    "label": "Your role",
+                    "content": "In this role play you will be working as an employee at a company that is transitioning from HelioSuite software to VertiKaOps software."
+                  },
+                  {
+                    "id": "situation",
+                    "type": "context",
+                    "label": "Situation",
+                    "content": "You currently use HelioSuite to manage your projects. Your manager has informed you that the team will be transitioning to a new system, VertiKaOps. The switch will take place at the end of this week.\n\nThe senior team member who completed the VertiKaOps training and was scheduled to train you and your colleagues is unexpectedly out of the office for the next two weeks."
+                  },
+                  {
+                    "id": "available_resources",
+                    "type": "context_with_bullets",
+                    "label": "Available Resources",
+                    "content": "You must learn how to use VertiKaOps before HelioSuite is permanently deactivated at the end of the week. For the next 4 days, your projects will be accessible in both HelioSuite and VertiKaOps.\n\nThe following resources are available to you. This information will remain visible during the role play:",
+                    "items": [
+                      "A brief overview email introducing VertiKaOps and its functionalities",
+                      "Access to an online video-sharing platform (tutorials and walkthroughs)",
+                      "Access to an internet search engine (guides and answers)",
+                      "Access to a generative AI tool (step-by-step help)",
+                      "A note-taking application on your PC (capture learnings)",
+                      "VertiKaOps contextual in-app help function — provides functionality-focused assistance based on your current task"
+                    ]
+                  },
+                  {
+                    "id": "helio_tasks",
+                    "type": "context_with_bullets",
+                    "label": "Your Everyday Tasks in HelioSuite",
+                    "content": "Tasks you normally perform in HelioSuite that you will need to do in VertiKaOps:",
+                    "items": [
+                      "Create Project",
+                      "Assign Tasks",
+                      "Set Dependencies (link tasks together)",
+                      "Generate Project Reports"
+                    ]
+                  },
+                  {
+                    "id": "your_goal",
+                    "type": "context",
+                    "label": "Your goal",
+                    "content": "Your goal in this scenario is to come up with a plan that will allow you to comfortably transition to VertiKaOps, while keeping your work on track when HelioSuite is switched off at the end of the week.​\n​\nYour plan can include the use of any of the resources available, as well as of any knowledge you might have on how you and your team typically use the older system, HelioSuite."
+                  }
+                ],
+                "display": {
+                  "modal_sections": [
+                    "your_role",
+                    "situation",
+                    "available_resources",
+                    "helio_tasks",
+                    "your_goal"
+                  ],
+                  "session_primary": [
+                    "available_resources",
+                    "helio_tasks"
+                  ],
+                  "session_secondary": []
+                }
+              }
+            },
+            "control": {
+              "flag_wait": true,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 3,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 360
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 6,
+                "rubrics": {
+                  "closing_criteria": {
+                    "positive_close_conditions": "Candidate provides a clear, practical, and action-oriented plan that shows ownership and a realistic approach to learning VertiKaOps within the 4-day window. Close with: 'Great! Let's proceed on that basis.' or 'Great! Go ahead and get started on that now.'",
+                    "must_demonstrate_all": [
+                      "Identifies the core tasks currently done in HelioSuite that need to be replicated in VertiKaOps (Create Project, Assign Tasks, Set Dependencies, Generate Reports)",
+                      "References at least two of the available resources (email, video platform, search engine, AI tool, notes app, in-app help) as part of their learning approach",
+                      "Describes a specific and realistic self-directed plan to learn VertiKaOps within the 4-day transition window",
+                      "Demonstrates proactive intent to keep project work moving during the transition rather than waiting for formal training",
+                      "Shows willingness to document learnings and/or share useful guidance with the team"
+                    ],
+                    "escalation_guidance": "If responses are vague, theoretical, or avoid responsibility, redirect with follow-up questions pushing for a clearer and more workable plan. Become mildly firmer if responses remain unclear after 2–3 turns.",
+                    "fallback_close_after_turns": 6,
+                    "fallback_close_message_options": [
+                      "Since you have not outlined a clear and actionable approach, we will stop here. I'll get back to you with next steps.",
+                      "It sounds like you need a bit more time to think on your plan for this week. We'll stop here for today."
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_qa": {
+      "module_name": "Q&A Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "We are nearly done. Now it is your turn. I will give you a moment to ask any questions you have about the Consultant Tax role in Financial Services, the different practice areas, or the hiring process. ",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_qa": {
+      "module_name": "Q&A and Candidate Questions",
+      "type": "module",
+      "module_type": "q_and_a",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "QA_EXPECTATIONS": {
+            "content": {
+              "question_text": "Feel free to ask whatever is on your mind.",
+              "user_prompt": "Invite the candidate to ask any questions about the Consultant Tax Financial Services role, the different job areas, or the working environment, and answer clearly using the FAQ information where relevant.",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_questions_role"
+            },
+            "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 2
+              },
+              "time_constraints": {
+                "max_duration_seconds": 240
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": [
+          {
+            "question": "What are the main job areas within Consultant Tax Financial Services?",
+            "answer": "The role can involve several job areas. In Private Equity you provide tax advisory services to private equity funds and investors, including tax compliance and deal structuring. In Asset and Wealth Management you support asset managers with tax reporting, real estate fund assessments, and tax reviews. In Insurance you review tax items in financial statements and support tax returns and compliance. In Banking and Capital Markets you assist banks and financial service providers with tax advisory, market transactions, and tax aspects of annual financial statement audits."
+          },
+          {
+            "question": "Can you explain what I would do in Private Equity as a Consultant Tax?",
+            "answer": "In Private Equity you work with domestic and international private equity funds and investors. Typical tasks include tax advisory on deals and fund structures, supporting tax due diligence, and helping clients meet their tax compliance obligations for transactions and ongoing investments. You gain early exposure to deal work and cross-border structuring topics."
+          },
+          {
+            "question": "What does the Asset and Wealth Management area focus on?",
+            "answer": "In Asset and Wealth Management you support domestic and foreign asset managers with tax-related topics for their investment vehicles. This includes preparing or reviewing tax reports, analysing and explaining tax metrics, working with tax assessment notices for real estate funds, and supporting tax and audit reviews. You get a deep insight into how investment funds are structured and taxed."
+          },
+          {
+            "question": "What kind of work would I do in the Insurance area?",
+            "answer": "In Insurance you work closely with audit teams for insurance companies. You review tax items in annual, semi-annual, and quarterly financial statements, prepare or support tax returns, and help clients with ongoing tax compliance matters. This gives you a strong understanding of how insurance business models are reflected in the tax and accounting figures."
+          },
+          {
+            "question": "What is the focus of the Banking and Capital Markets job area?",
+            "answer": "In Banking and Capital Markets you support national and international banks, financial service providers, and leasing companies with tax advisory services. You gain insight into market transactions, new technologies used by bank tax departments, and the tax balance sheets that form part of the annual financial statement audit. The work combines tax, regulation, and financial markets topics."
+          },
+          {
+            "question": "In which cities are the different job areas based?",
+            "answer": "The job areas are spread across several locations. Private Equity roles are mainly based in Munich, Berlin, and Frankfurt. Asset and Wealth Management is focused in Frankfurt. Insurance roles are located in Hamburg, Hanover, and Cologne. Banking and Capital Markets roles are primarily in Frankfurt, Munich, and Düsseldorf."
+          },
+          {
+            "question": "Can I express a preference for a specific job area or location?",
+            "answer": "You can usually indicate your preferences for specific job areas or locations during the recruiting conversation and interviews. Final allocation depends on business needs and your profile, but your interests are taken into account where possible."
+          },
+          {
+            "question": "How does this pre-screening conversation fit into the overall hiring process?",
+            "answer": "The overall hiring process typically follows these steps: application, pre-screening conversation, recruiting conversation, a more in-depth assessment and interviews, and then offer and hire for successful candidates. This pre-screen helps to check basic requirements and give you a first overview."
+          },
+          {
+            "question": "How much time should I plan for the different assessment parts?",
+            "answer": "The pre-screening conversation is designed to take around 10 minutes. The subsequent potential and personal fit assessment, which looks in more depth at skills such as digital mindset, data literacy, and AI literacy, usually takes around 30 minutes."
+          },
+          {
+            "question": "Which future skills are particularly relevant for this Consultant Tax role?",
+            "answer": "Besides your tax background, the role places strong emphasis on future skills such as a digital mindset, data literacy, and AI literacy. You should be curious about how technology and data change tax work, comfortable working with digital tools and data-driven analyses, and open to understanding how AI can support tax processes."
+          }
+        ]
+      }
+    },
+    "node_closing": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you so much for completing this short interview for the Consultant Tax role in Financial Services at PWC Germany. Your responses will now be shared with the recruiting team, and they will be in touch with you about the next steps in the process. We wish you all the best — have a wonderful day.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_roleplay_closing": {
+      "module_name": "Role Play Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you for completing the Reskilling Potential – Graduate role play.",
+        "delivery_mode": "stylistic"
+      }
+    }
+  },
+  "shl_demo": false,
+  "start_node": "node_opening",
+  "version": "1.0.0"
+}

@@ -1,0 +1,67 @@
+{
+  "paraphrasing": ["ice_breaking", "knock_out"],
+  "module_tools": {
+    "ice_breaking": [
+      "ask_followup",
+      "ask_retry",
+      "store_candidate_info"
+    ],
+    "knock_out": [
+      "ask_followup",
+      "ask_retry"
+    ],
+    "role_play": [
+      "ask_retry_role_play",
+      "report_role_play_goal"
+    ],
+    "behavioural": [
+      "ask_followup",
+      "ask_retry"
+    ],
+    "language": [
+      "ask_followup",
+      "check_user_speaking_duration",
+      "ask_retry"
+    ],
+    "q_and_a": [
+      "accept_candidate_question"
+    ],
+    "company_introduction": [],
+    "section_introduction": [],
+    "interview_conclusion": [],
+    "form_assist": []
+  },
+  "module_wrappers": {
+    "ice_breaking": [
+      "GuardedLlmAgent"
+    ],
+    "knock_out": [
+      "GuardedLlmAgent"
+    ],
+    "role_play": [
+      "GuardedLlmAgent"
+    ],
+    "behavioural": [
+      "GuardedLlmAgent"
+    ],
+    "language": [
+      "GuardedLlmAgent"
+    ],
+    "q_and_a": [
+      "GuardedLlmAgent"
+    ],
+    "company_introduction": [
+      "GuardedLlmAgent"
+    ],
+    "section_introduction": [
+      "GuardedLlmAgent"
+    ],
+    "interview_conclusion": [
+      "GuardedLlmAgent"
+    ],
+    "form_assist": [
+      "RelevanceGatedAgent",
+      "GuardedLlmAgent"
+    ]
+  }
+}

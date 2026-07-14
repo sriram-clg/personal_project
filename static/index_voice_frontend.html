@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cartesia Voice Agent</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @keyframes section-handoff-flash {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); transform: scale(1); }
+      35% { box-shadow: 0 0 24px 4px rgba(251, 191, 36, 0.55); transform: scale(1.02); }
+      70% { box-shadow: 0 0 12px 2px rgba(251, 191, 36, 0.25); transform: scale(1); }
+    }
+    #sectionScreen.section-handoff-flash {
+      animation: section-handoff-flash 0.85s ease-out;
+    }
+  </style>
+
+</head>
+
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+
+
+  <div class="bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg p-6 text-white">
+
+
+
+    <!-- Header -->
+
+    <div class="text-center mb-6">
+
+      <h1 class="text-3xl font-bold">Voice Agent</h1>
+
+      <p id="status" class="text-gray-400 text-sm mt-2 font-mono">Ready to connect</p>
+
+      <p id="agentState" class="text-sm mt-1 font-medium text-gray-500 hidden" aria-live="polite">—</p>
+
+      <div id="frontendErrorBanner" class="hidden mt-3 p-3 rounded-lg border border-red-500/60 bg-red-950/80 text-left" role="alert" aria-live="assertive">
+        <p id="frontendErrorMessage" class="text-sm text-red-100"></p>
+        <p id="frontendErrorCode" class="text-xs text-red-300/80 mt-1 font-mono"></p>
+      </div>
+
+    </div>
+
+
+
+    <!-- Section screen (visible switch on agent_handoff for harness testing) -->
+
+    <div id="sectionScreen" class="hidden mt-4 p-4 rounded-xl border-2 border-gray-600 bg-gray-900/80 transition-all duration-500" aria-live="polite">
+
+      <p class="text-[10px] font-semibold uppercase tracking-[0.25em] text-gray-500 mb-1">Active screen</p>
+
+      <p id="sectionScreenLabel" class="text-lg font-bold text-white">Interview</p>
+
+      <p id="sectionScreenNode" class="text-xs font-mono text-gray-400 mt-2">node: <span id="sectionScreenNodeVal" class="text-gray-200">—</span></p>
+
+      <p id="sectionScreenQuestion" class="text-xs font-mono text-gray-400">question: <span id="sectionScreenQuestionVal" class="text-gray-200">—</span></p>
+
+      <p id="sectionScreenMode" class="text-xs text-gray-500 mt-1">mode: <span id="sectionScreenModeVal">interview</span></p>
+
+      <p id="sectionHandoffBanner" class="hidden mt-3 text-xs font-semibold text-amber-300 animate-pulse">↳ Section handoff — screen switched</p>
+
+    </div>
+
+
+
+    <!-- Mic visualizer -->
+
+    <div class="flex justify-center mb-6">
+
+      <canvas id="visualizer" width="400" height="56" class="rounded-xl bg-gray-900 w-full"></canvas>
+
+    </div>
+
+
+
+    <!-- Controls -->
+
+    <div class="space-y-3">
+
+      <button id="connectBtn"
+
+        class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+
+        📞 Start Call
+
+      </button>
+
+      <button id="disconnectBtn"
+
+        class="hidden w-full bg-red-600 hover:bg-red-500 active:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
+
+        ❌ End Call
+
+      </button>
+
+      <button id="downloadTimelineBtn" type="button"
+
+        class="hidden w-full bg-slate-600 hover:bg-slate-500 active:bg-slate-700 text-white font-semibold py-2 px-4 rounded-xl transition-all text-sm">
+
+        Download timeline (NDJSON)
+
+      </button>
+
+    </div>
+
+
+
+    <!-- Instructions / flag-wait gate (legacy “I agree” or role-play TakeButtonAcknowledgemt + OK) -->
+
+    <div id="instructionsPanel" class="hidden mt-6 p-4 bg-gray-700 rounded-xl border border-gray-600">
+
+      <p id="instructionsPanelTitle" class="text-xs font-semibold text-amber-400/90 uppercase tracking-wide mb-2 hidden"></p>
+
+      <p id="instructionsText" class="text-sm text-gray-200 mb-4 whitespace-pre-wrap"></p>
+
+      <button id="instructionsAgreeBtn"
+
+        class="w-full bg-green-600 hover:bg-green-500 active:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-all">
+
+        I agree
+
+      </button>
+
+    </div>
+
+
+
+    <!-- Form mode -->
+
+    <div id="formPanel" class="hidden mt-6 p-5 bg-slate-900/90 rounded-2xl border border-cyan-500/30 shadow-lg">
+
+      <div class="flex items-start justify-between gap-4 mb-4">
+
+        <div>
+
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-300/80 mb-2">Form Mode</p>
+
+          <h2 id="formTitle" class="text-xl font-semibold text-white">Form Helper</h2>
+
+          <p id="formDescription" class="text-sm text-slate-300 mt-2">Complete the form and submit when you are done.</p>
+
+        </div>
+
+        <span id="formNodeBadge" class="hidden text-[10px] uppercase tracking-[0.2em] px-2 py-1 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/20"></span>
+
+      </div>
+
+      <form id="formInterface" class="space-y-4">
+
+        <div id="formFields" class="space-y-4"></div>
+
+        <button id="formSubmitBtn" type="submit"
+          class="w-full bg-cyan-600 hover:bg-cyan-500 active:bg-cyan-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-lg">
+
+          Continue
+
+        </button>
+
+      </form>
+
+    </div>
+
+
+
+    <!-- Transcript -->
+
+    <div class="mt-6">
+
+      <div class="flex items-center justify-between mb-2">
+
+        <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-widest">Transcript</h2>
+
+        <button id="clearTranscript" class="text-xs text-gray-600 hover:text-gray-300 transition-colors">Clear</button>
+
+      </div>
+
+      <div id="transcript"
+
+        class="bg-gray-900 rounded-xl p-4 h-64 overflow-y-auto space-y-3 text-sm scroll-smooth">
+
+        <p id="transcriptPlaceholder" class="text-gray-600 text-center text-xs pt-4">
+
+          Transcript will appear here once the call starts…
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- Tool calls & handoffs -->
+
+    <div id="eventsSection" class="mt-6">
+
+      <h2 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-2">Tool calls & handoffs</h2>
+
+      <div id="eventsLog" class="bg-gray-900 rounded-xl p-4 h-40 overflow-y-auto space-y-2 text-xs font-mono text-gray-400 scroll-smooth"></div>
+
+    </div>
+
+
+
+  </div>
+
+
+
+  <script>
+
+  // ================================================================
+
+  //  CONFIGURATION  ← fill these in
+
+  // ================================================================
+
+  const DEFAULT_AGENT_ID = "agent_kFNrNj5uoN7QxY6TABRxu1";   // ← your agent ID
+  
+  const DEFAULT_API_KEY  = "sk_car_K5uPYV1CsUPEM5QuoqqtaJ";   // ← your API key
+
+
+
+  const SAMPLE_RATE        = 44100;
+
+  const CARTESIA_VERSION   = "2026-03-01";
+
+  const CARTESIA_API_BASE  = "https://api.cartesia.ai";
+
+  // ================================================================
+
+
+
+  // DOM refs
+
+  const connectBtn    = document.getElementById('connectBtn');
+
+  const disconnectBtn = document.getElementById('disconnectBtn');
+
+  const statusDiv     = document.getElementById('status');
+  const frontendErrorBanner = document.getElementById('frontendErrorBanner');
+  const frontendErrorMessage = document.getElementById('frontendErrorMessage');
+  const frontendErrorCode = document.getElementById('frontendErrorCode');
+  let lastFrontendErrorKey = '';
+  let lastFrontendErrorAt = 0;
+
+  const transcriptDiv = document.getElementById('transcript');
+
+  const agentStateEl  = document.getElementById('agentState');
+
+  const eventsLogEl   = document.getElementById('eventsLog');
+
+  const instructionsPanelEl = document.getElementById('instructionsPanel');
+
+  const instructionsPanelTitleEl = document.getElementById('instructionsPanelTitle');
+
+  const instructionsTextEl  = document.getElementById('instructionsText');
+
+  const instructionsAgreeBtn = document.getElementById('instructionsAgreeBtn');
+  const formPanelEl = document.getElementById('formPanel');
+  const formInterfaceEl = document.getElementById('formInterface');
+  const formFieldsEl = document.getElementById('formFields');
+  const formTitleEl = document.getElementById('formTitle');
+  const formDescriptionEl = document.getElementById('formDescription');
+  const formNodeBadgeEl = document.getElementById('formNodeBadge');
+  const formSubmitBtnEl = document.getElementById('formSubmitBtn');
+  const downloadTimelineBtn = document.getElementById('downloadTimelineBtn');
+  const sectionScreenEl = document.getElementById('sectionScreen');
+  const sectionScreenLabelEl = document.getElementById('sectionScreenLabel');
+  const sectionScreenNodeValEl = document.getElementById('sectionScreenNodeVal');
+  const sectionScreenQuestionValEl = document.getElementById('sectionScreenQuestionVal');
+  const sectionScreenModeValEl = document.getElementById('sectionScreenModeVal');
+  const sectionHandoffBannerEl = document.getElementById('sectionHandoffBanner');
+
+  const SECTION_ACCENT_CLASSES = [
+    'border-violet-500/70 bg-violet-950/50',
+    'border-emerald-500/70 bg-emerald-950/50',
+    'border-amber-500/70 bg-amber-950/50',
+    'border-cyan-500/70 bg-cyan-950/50',
+    'border-rose-500/70 bg-rose-950/50',
+  ];
+  let sectionHandoffCount = 0;
+  let sectionHandoffFlashTimer = null;
+
+  /** @type {'agreed' | 'flag_wait_ack' | null} */
+  let pendingInstructionsAck = null;
+
+  const FLAG_WAIT_HELP_LINES = [
+
+    'Read the role-play scenario and any on-screen notes before you continue.',
+
+    'When you press OK, the next part of the interview will start — stay in character as directed.',
+
+    'Take a breath, skim the instructions, then tap OK when you are ready to speak.',
+
+    'The agent will wait for you to acknowledge before continuing this section.',
+
+  ];
+
+  function randomFlagWaitInstructionText() {
+
+    const i = Math.floor(Math.random() * FLAG_WAIT_HELP_LINES.length);
+
+    let j = Math.floor(Math.random() * FLAG_WAIT_HELP_LINES.length);
+
+    if (j === i) j = (j + 1) % FLAG_WAIT_HELP_LINES.length;
+
+    if (Math.random() < 0.5) return FLAG_WAIT_HELP_LINES[i];
+
+    return FLAG_WAIT_HELP_LINES[i] + '\n' + FLAG_WAIT_HELP_LINES[j];
+
+  }
+
+  // Send user custom ack (legacy “I agree” or PreSpeakGateAgent TakeButtonAcknowledgementAck)
+
+  if (instructionsAgreeBtn) {
+
+    instructionsAgreeBtn.onclick = () => {
+
+      if (socket?.readyState === WebSocket.OPEN && streamId) {
+
+        const mode = pendingInstructionsAck;
+
+        const metadata = mode === 'flag_wait_ack'
+
+          ? { type: 'TakeButtonAcknowledgementAck' }
+
+          : { action: 'agreed' };
+
+        socket.send(JSON.stringify({
+
+          event: 'custom',
+
+          stream_id: streamId,
+
+          metadata,
+
+        }));
+
+      }
+
+      pendingInstructionsAck = null;
+    hideFormMode();
+
+      if (instructionsPanelTitleEl) {
+
+        instructionsPanelTitleEl.classList.add('hidden');
+
+        instructionsPanelTitleEl.textContent = '';
+
+      }
+
+      if (instructionsPanelEl) instructionsPanelEl.classList.add('hidden');
+
+    };
+
+  }
+
+
+
+  // State
+
+  let socket       = null;
+
+  let audioCtx     = null;
+
+  let workletNode  = null;
+
+  let sourceNode   = null;
+
+  let streamId     = null;
+
+  let recognition  = null;
+
+  let agentTranscriptBuffer = '';
+
+  let nextPlayTime = 0;
+
+  let audioSources = [];
+
+  let analyser     = null;
+
+  let vizFrame     = null;
+
+  let interimEl    = null;   // live interim STT element
+
+  let agentIsSpeaking = false;   // true while agent is speaking — pause STT to avoid transcribing agent into user bubble
+
+  let agentLiveBubbleEl = null;  // outer flex wrapper for in-progress agent transcript (streaming)
+
+  let currentFrontendMode = 'interview';
+  let activeFormSession = null;
+
+  // --- Voice timeline (NDJSON download; offset_ms from first call_started) ---
+  /** @type {Array<Record<string, unknown>>} */
+  let voiceTimelineRows = [];
+  let callStartedAnchorWallMs = null;
+  let voiceTimelineSessionId = '';
+  let currentSection = { node_id: '', question_id: '' };
+
+  function resetVoiceTimeline() {
+
+    voiceTimelineRows = [];
+
+    callStartedAnchorWallMs = null;
+
+    voiceTimelineSessionId = '';
+
+    currentSection = { node_id: '', question_id: '' };
+
+  }
+
+  function sectionSnapshot() {
+
+    return { node_id: currentSection.node_id, question_id: currentSection.question_id };
+
+  }
+
+  function syncSectionFromFrontendMeta(meta) {
+
+    if (!meta) return;
+
+    const nid = meta.node_id != null ? String(meta.node_id) : '';
+
+    const qid = meta.question_id != null ? String(meta.question_id) : '';
+
+    if (nid) currentSection.node_id = nid;
+
+    if (qid) currentSection.question_id = qid;
+
+  }
+
+  function resetSectionScreen() {
+
+    sectionHandoffCount = 0;
+
+    if (sectionHandoffFlashTimer) {
+
+      clearTimeout(sectionHandoffFlashTimer);
+
+      sectionHandoffFlashTimer = null;
+
+    }
+
+    if (sectionScreenEl) {
+
+      sectionScreenEl.classList.add('hidden');
+
+      sectionScreenEl.classList.remove('section-handoff-flash');
+
+      SECTION_ACCENT_CLASSES.forEach((c) => sectionScreenEl.classList.remove(...c.split(' ')));
+
+      sectionScreenEl.classList.add('border-gray-600', 'bg-gray-900/80');
+
+    }
+
+    if (sectionScreenLabelEl) sectionScreenLabelEl.textContent = 'Interview';
+
+    if (sectionScreenNodeValEl) sectionScreenNodeValEl.textContent = '—';
+
+    if (sectionScreenQuestionValEl) sectionScreenQuestionValEl.textContent = '—';
+
+    if (sectionScreenModeValEl) sectionScreenModeValEl.textContent = 'interview';
+
+    if (sectionHandoffBannerEl) sectionHandoffBannerEl.classList.add('hidden');
+
+  }
+
+  function renderSectionScreen(meta, { flashHandoff = false } = {}) {
+
+    if (!sectionScreenEl) return;
+
+    const nodeId = meta?.node_id != null ? String(meta.node_id) : currentSection.node_id || '—';
+
+    const qId = meta?.question_id != null && String(meta.question_id) !== ''
+
+      ? String(meta.question_id)
+
+      : (currentSection.question_id || '—');
+
+    const mode = String(meta?.frontend_mode || meta?.mode || 'interview').toLowerCase();
+
+    syncSectionFromFrontendMeta({ node_id: nodeId, question_id: qId });
+
+    sectionScreenEl.classList.remove('hidden');
+
+    SECTION_ACCENT_CLASSES.forEach((c) => sectionScreenEl.classList.remove(...c.split(' ')));
+
+    sectionScreenEl.classList.remove('border-gray-600', 'bg-gray-900/80');
+
+    const accent = SECTION_ACCENT_CLASSES[sectionHandoffCount % SECTION_ACCENT_CLASSES.length];
+
+    sectionScreenEl.classList.add(...accent.split(' '));
+
+    if (sectionScreenLabelEl) {
+
+      const shortNode = nodeId.length > 28 ? nodeId.slice(0, 25) + '…' : nodeId;
+
+      sectionScreenLabelEl.textContent = mode === 'form' ? `Form · ${shortNode}` : `Section · ${shortNode}`;
+
+    }
+
+    if (sectionScreenNodeValEl) sectionScreenNodeValEl.textContent = nodeId || '—';
+
+    if (sectionScreenQuestionValEl) sectionScreenQuestionValEl.textContent = qId || '—';
+
+    if (sectionScreenModeValEl) sectionScreenModeValEl.textContent = mode;
+
+    if (flashHandoff) {
+
+      sectionHandoffCount += 1;
+
+      if (sectionHandoffBannerEl) {
+
+        sectionHandoffBannerEl.classList.remove('hidden');
+
+        sectionHandoffBannerEl.textContent = `↳ Section handoff #${sectionHandoffCount} — screen switched`;
+
+      }
+
+      sectionScreenEl.classList.remove('section-handoff-flash');
+
+      void sectionScreenEl.offsetWidth;
+
+      sectionScreenEl.classList.add('section-handoff-flash');
+
+      if (sectionHandoffFlashTimer) clearTimeout(sectionHandoffFlashTimer);
+
+      sectionHandoffFlashTimer = setTimeout(() => {
+
+        sectionScreenEl.classList.remove('section-handoff-flash');
+
+        if (sectionHandoffBannerEl) sectionHandoffBannerEl.classList.add('hidden');
+
+        sectionHandoffFlashTimer = null;
+
+      }, 2200);
+
+    }
+
+  }
+
+  /** Visible UI switch when backend emits ``agent_handoff`` (after acknowledgement). */
+
+  function applySectionHandoff(meta) {
+
+    const from = sectionSnapshot();
+
+    const to = {
+
+      node_id: meta?.node_id != null ? String(meta.node_id) : '',
+
+      question_id: meta?.question_id != null ? String(meta.question_id) : '',
+
+    };
+
+    pushTimelineRow('section_changed', { from: { ...from }, to: { ...to } });
+
+    currentSection = { ...to };
+
+    renderSectionScreen(meta, { flashHandoff: true });
+
+    applyFrontendMode({
+
+      mode: meta?.frontend_mode || 'interview',
+
+      node_id: to.node_id,
+
+      question_id: to.question_id,
+
+      frontend: meta?.frontend || {},
+
+    });
+
+  }
+
+  function isNextSectionHandoffTool(name) {
+
+    const n = String(name || '').trim();
+
+    return n === 'next_section' || n.startsWith('next_section_');
+
+  }
+
+  function pushTimelineRow(event, extra) {
+
+    const wall = Date.now();
+
+    let offset_ms = null;
+
+    if (event === 'call_started' && callStartedAnchorWallMs == null) {
+
+      callStartedAnchorWallMs = wall;
+
+      offset_ms = 0;
+
+      if (extra && typeof extra.session_id === 'string' && extra.session_id) {
+
+        voiceTimelineSessionId = extra.session_id;
+
+      }
+
+    } else if (callStartedAnchorWallMs != null) {
+
+      offset_ms = wall - callStartedAnchorWallMs;
+
+    }
+
+    const row = /** @type {Record<string, unknown>} */ ({
+
+      event,
+
+      wall_clock_ms: wall,
+
+      offset_ms,
+
+      iso_utc: new Date(wall).toISOString(),
+
+      section: sectionSnapshot(),
+
+    });
+
+    if (extra && typeof extra === 'object') {
+
+      for (const k of Object.keys(extra)) {
+
+        row[k] = extra[k];
+
+      }
+
+    }
+
+    voiceTimelineRows.push(row);
+
+  }
+
+  function downloadVoiceTimelineNdjson() {
+
+    if (!voiceTimelineRows.length) return;
+
+    const sid = (voiceTimelineSessionId || 'unknown').replace(/[^\w.-]+/g, '_');
+
+    const ts = new Date().toISOString().replace(/[:.]/g, '-');
+
+    const text = voiceTimelineRows.map((r) => JSON.stringify(r)).join('\n');
+
+    const blob = new Blob([text], { type: 'application/x-ndjson;charset=utf-8' });
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+
+    a.download = `voice_timeline_${sid}_${ts}.ndjson`;
+
+    a.rel = 'noopener';
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+
+  }
+
+  /** Log harness + routing customs for parseable timeline (skip transcript noise). */
+
+  function ingestCustomTimeline(meta) {
+
+    if (!meta || typeof meta !== 'object') return;
+
+    const ct = meta.type;
+
+    if (!ct || ct === 'transcript') return;
+
+    if (ct === 'call_started') {
+
+      pushTimelineRow('call_started', { session_id: meta.session_id != null ? String(meta.session_id) : '' });
+
+      return;
+
+    }
+
+    if (ct === 'call_ended') {
+
+      pushTimelineRow('call_ended', {});
+
+      return;
+
+    }
+
+    if (ct === 'user_turn_started') {
+
+      pushTimelineRow('user_started_speaking', { harness_type: 'user_turn_started' });
+
+      return;
+
+    }
+
+    if (ct === 'user_turn_ended') {
+
+      pushTimelineRow('user_stopped_speaking', { harness_type: 'user_turn_ended' });
+
+      return;
+
+    }
+
+    if (ct === 'agent_turn_started') {
+
+      pushTimelineRow('agent_started_speaking', { harness_type: 'agent_turn_started' });
+
+      return;
+
+    }
+
+    if (ct === 'agent_turn_ended') {
+
+      pushTimelineRow('agent_stopped_speaking', { harness_type: 'agent_turn_ended' });
+
+      return;
+
+    }
+
+    if (ct === 'agent_handed_off') {
+
+      pushTimelineRow('harness_agent_handed_off', { harness_type: 'agent_handed_off' });
+
+      return;
+
+    }
+
+    if (ct === 'user_dtmf_sent' || ct === 'user_text_sent' || ct === 'agent_text_sent' || ct === 'agent_dtmf_sent' || ct === 'user_custom_sent') {
+
+      pushTimelineRow(ct, { harness_type: ct });
+
+      return;
+
+    }
+
+    if (ct === 'tool_call') {
+
+      pushTimelineRow('tool_call', {
+
+        tool_name: meta.tool_name != null ? String(meta.tool_name) : '',
+
+        tool_args: meta.tool_args && typeof meta.tool_args === 'object' ? meta.tool_args : {},
+
+      });
+
+      if (isNextSectionHandoffTool(meta.tool_name)) {
+
+        pushTimelineRow('next_section_tool', {
+
+          tool_name: meta.tool_name != null ? String(meta.tool_name) : '',
+
+          tool_args: meta.tool_args && typeof meta.tool_args === 'object' ? meta.tool_args : {},
+
+        });
+
+      }
+
+      return;
+
+    }
+
+    if (ct === 'tool_returned') {
+
+      pushTimelineRow('tool_returned', {
+
+        tool_name: meta.tool_name != null ? String(meta.tool_name) : '',
+
+        result: meta.result != null ? String(meta.result) : '',
+
+      });
+
+      return;
+
+    }
+
+    if (ct === 'agent_handoff') {
+
+      const to = {
+
+        node_id: meta.node_id != null ? String(meta.node_id) : '',
+
+        question_id: meta.question_id != null ? String(meta.question_id) : '',
+
+      };
+
+      currentSection = { ...to };
+
+      pushTimelineRow('agent_handoff', {
+
+        node_id: to.node_id,
+
+        question_id: to.question_id,
+
+        frontend_mode: meta.frontend_mode != null ? String(meta.frontend_mode) : '',
+
+        frontend: meta.frontend && typeof meta.frontend === 'object' ? meta.frontend : {},
+
+      });
+
+      return;
+
+    }
+
+    if (ct === 'frontend_mode') {
+
+      pushTimelineRow('frontend_mode', {
+
+        mode: meta.mode != null ? String(meta.mode) : '',
+
+        node_id: meta.node_id != null ? String(meta.node_id) : '',
+
+        question_id: meta.question_id != null ? String(meta.question_id) : '',
+
+        custom_handoff_type: meta.custom_handoff_type != null ? String(meta.custom_handoff_type) : '',
+
+      });
+
+      syncSectionFromFrontendMeta(meta);
+
+      return;
+
+    }
+
+    if (ct === 'agent_state' && meta.state) {
+
+      pushTimelineRow('agent_state', { state: String(meta.state) });
+
+      return;
+
+    }
+
+    if (ct === 'connector_auto_handoff_injected') {
+
+      pushTimelineRow('connector_auto_handoff_injected', {
+
+        marker: meta.marker != null ? String(meta.marker) : '',
+
+        delay_seconds: meta.delay_seconds,
+
+        agent_name: meta.agent_name != null ? String(meta.agent_name) : '',
+
+        message: meta.message != null ? String(meta.message) : '',
+
+      });
+
+      return;
+
+    }
+
+    if (ct === 'connector_auto_end_call_injected') {
+
+      pushTimelineRow('connector_auto_end_call_injected', {
+
+        delay_seconds: meta.delay_seconds,
+
+        agent_name: meta.agent_name != null ? String(meta.agent_name) : '',
+
+        module_type: meta.module_type != null ? String(meta.module_type) : '',
+
+        message: meta.message != null ? String(meta.message) : '',
+
+      });
+
+      return;
+
+    }
+
+  }
+
+
+
+  function escapeHtml(value) {
+
+    return String(value ?? '')
+
+      .replace(/&/g, '&amp;')
+
+      .replace(/</g, '&lt;')
+
+      .replace(/>/g, '&gt;')
+
+      .replace(/"/g, '&quot;')
+
+      .replace(/'/g, '&#39;');
+
+  }
+
+
+
+  function normalizeFormFields(fields) {
+
+    if (!Array.isArray(fields)) return [];
+
+    return fields
+
+      .map((field, index) => {
+
+        if (!field || typeof field !== 'object') return null;
+
+        const id = String(field.id || field.name || `field_${index + 1}`);
+
+        const type = String(field.type || 'text').toLowerCase();
+
+        return {
+
+          id,
+
+          label: String(field.label || field.title || id),
+
+          type,
+
+          placeholder: String(field.placeholder || ''),
+
+          required: Boolean(field.required),
+
+          help_text: String(field.help_text || field.helpText || ''),
+
+          options: Array.isArray(field.options) ? field.options : [],
+
+          value: field.value ?? '',
+
+        };
+
+      })
+
+      .filter(Boolean);
+
+  }
+
+
+
+  function renderFormFields(fields) {
+
+    if (!formFieldsEl) return;
+
+    formFieldsEl.innerHTML = '';
+
+    const normalized = normalizeFormFields(fields);
+
+    if (!normalized.length) {
+
+      const empty = document.createElement('p');
+
+      empty.className = 'text-sm text-slate-300';
+
+      empty.textContent = 'No form fields were supplied in config. You can still press Continue to test the handoff.';
+
+      formFieldsEl.appendChild(empty);
+
+      return;
+
+    }
+
+    for (const field of normalized) {
+
+      const wrapper = document.createElement('label');
+
+      wrapper.className = 'block';
+
+      const options = field.options.map((opt) => {
+
+        if (opt && typeof opt === 'object') {
+
+          const value = opt.value ?? opt.id ?? opt.label ?? '';
+
+          const label = opt.label ?? opt.value ?? opt.id ?? '';
+
+          return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
+
+        }
+
+        return `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`;
+
+      }).join('');
+
+      let controlHtml = '';
+
+      if (field.type === 'textarea') {
+
+        controlHtml = `<textarea data-form-field="${escapeHtml(field.id)}" rows="4" placeholder="${escapeHtml(field.placeholder)}" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none">${escapeHtml(field.value)}</textarea>`;
+
+      } else if (field.type === 'select') {
+
+        controlHtml = `<select data-form-field="${escapeHtml(field.id)}" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none"><option value="">Select an option</option>${options}</select>`;
+
+      } else {
+
+        const inputType = ['email', 'number', 'date', 'tel'].includes(field.type) ? field.type : 'text';
+
+        controlHtml = `<input data-form-field="${escapeHtml(field.id)}" type="${escapeHtml(inputType)}" value="${escapeHtml(field.value)}" placeholder="${escapeHtml(field.placeholder)}" class="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none" />`;
+
+      }
+
+      wrapper.innerHTML = `
+
+        <span class="text-sm font-medium text-slate-100">${escapeHtml(field.label)}${field.required ? ' *' : ''}</span>
+
+        ${field.help_text ? `<span class="block mt-1 text-xs text-slate-400">${escapeHtml(field.help_text)}</span>` : ''}
+
+        ${controlHtml}
+
+      `;
+
+      formFieldsEl.appendChild(wrapper);
+
+    }
+
+  }
+
+
+
+  function collectFormData() {
+
+    const out = {};
+
+    if (!formFieldsEl) return out;
+
+    formFieldsEl.querySelectorAll('[data-form-field]').forEach((el) => {
+
+      const key = el.getAttribute('data-form-field');
+
+      if (!key) return;
+
+      out[key] = el.value ?? '';
+
+    });
+
+    return out;
+
+  }
+
+
+
+  function hideFormMode() {
+
+    currentFrontendMode = 'interview';
+
+    activeFormSession = null;
+
+    if (formInterfaceEl) formInterfaceEl.reset();
+
+    if (formFieldsEl) formFieldsEl.innerHTML = '';
+
+    if (formPanelEl) formPanelEl.classList.add('hidden');
+
+    if (formNodeBadgeEl) {
+
+      formNodeBadgeEl.classList.add('hidden');
+
+      formNodeBadgeEl.textContent = '';
+
+    }
+
+  }
+
+
+
+  function showFormMode(meta) {
+
+    const frontend = meta?.frontend && typeof meta.frontend === 'object' ? meta.frontend : {};
+
+    currentFrontendMode = 'form';
+
+    activeFormSession = {
+
+      nodeId: meta?.node_id || '',
+
+      questionId: meta?.question_id || '',
+
+      customHandoffType: meta?.custom_handoff_type || frontend.custom_handoff_type || '',
+
+      frontend,
+
+    };
+
+    if (formTitleEl) formTitleEl.textContent = frontend.title || 'Form Helper';
+
+    if (formDescriptionEl) formDescriptionEl.textContent = frontend.description || 'Complete the form and press Continue.';
+
+    if (formSubmitBtnEl) formSubmitBtnEl.textContent = frontend.submit_label || 'Continue';
+
+    renderFormFields(frontend.fields || []);
+
+    if (formNodeBadgeEl) {
+
+      const badge = activeFormSession.nodeId || activeFormSession.questionId;
+
+      if (badge) {
+
+        formNodeBadgeEl.textContent = badge;
+
+        formNodeBadgeEl.classList.remove('hidden');
+
+      } else {
+
+        formNodeBadgeEl.classList.add('hidden');
+
+        formNodeBadgeEl.textContent = '';
+
+      }
+
+    }
+
+    if (formPanelEl) formPanelEl.classList.remove('hidden');
+
+  }
+
+
+
+  function applyFrontendMode(meta) {
+
+    syncSectionFromFrontendMeta(meta);
+
+    if (meta?.node_id || meta?.question_id) {
+
+      renderSectionScreen(meta, { flashHandoff: false });
+
+    }
+
+    const mode = String(meta?.mode || meta?.frontend_mode || 'interview').toLowerCase();
+
+    if (mode === 'form') {
+
+      showFormMode(meta);
+
+      appendEvent('Frontend mode → form', meta);
+
+      return;
+
+    }
+
+    hideFormMode();
+
+    appendEvent('Frontend mode → interview', meta);
+
+  }
+
+
+
+  if (formInterfaceEl) {
+
+    formInterfaceEl.addEventListener('submit', (e) => {
+
+      e.preventDefault();
+
+      if (!activeFormSession?.customHandoffType) {
+
+        appendEvent('Form submit blocked: missing custom handoff type');
+
+        return;
+
+      }
+
+      if (socket?.readyState === WebSocket.OPEN && streamId) {
+
+        socket.send(JSON.stringify({
+
+          event: 'custom',
+
+          stream_id: streamId,
+
+          metadata: {
+
+            type: activeFormSession.customHandoffType,
+
+            node_id: activeFormSession.nodeId,
+
+            question_id: activeFormSession.questionId,
+
+            form_data: collectFormData(),
+
+          },
+
+        }));
+
+        appendEvent('Form submitted', { node_id: activeFormSession.nodeId, type: activeFormSession.customHandoffType });
+
+      }
+
+    });
+
+  }
+
+
+
+  // ================================================================
+
+  //  CONNECT
+
+  // ================================================================
+
+  connectBtn.onclick = async () => {
+
+    const agentId = DEFAULT_AGENT_ID;
+
+    const apiKey  = DEFAULT_API_KEY;
+
+
+
+    if (!agentId || !apiKey) {
+
+      setStatus("⚠️ DEFAULT_AGENT_ID and DEFAULT_API_KEY are not set");
+
+      return;
+
+    }
+
+
+
+    setStatus("Fetching access token…");
+
+    connectBtn.disabled = true;
+
+
+
+    try {
+
+      // 1. Exchange API key for a short-lived access token
+
+      //    (browser can't set custom WS headers, so we get a token via REST first)
+
+      const tokenRes = await fetch(`${CARTESIA_API_BASE}/access-token`, {
+
+        method: "POST",
+
+        headers: {
+
+          "Authorization": `Bearer ${apiKey}`,
+
+          "Cartesia-Version": CARTESIA_VERSION,
+
+          "Content-Type": "application/json",
+
+        },
+
+        body: JSON.stringify({ grants: { agent: true }, expires_in: 3600 }),
+
+      });
+
+
+
+      if (!tokenRes.ok) {
+
+        const body = await tokenRes.text();
+
+        throw new Error(`Token fetch failed (${tokenRes.status}): ${body}`);
+
+      }
+
+
+
+      const { token } = await tokenRes.json();
+
+      setStatus("Connecting to agent…");
+
+      resetVoiceTimeline();
+
+
+
+      // 2. Open WebSocket — browser can't send custom headers, pass everything as query params
+
+      const wsUrl = `wss://api.cartesia.ai/agents/stream/${agentId}` +
+
+        `?access_token=${encodeURIComponent(token)}` +
+
+        `&cartesia_version=${CARTESIA_VERSION}`;
+
+      socket = new WebSocket(wsUrl);
+
+
+
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SAMPLE_RATE });
+
+      nextPlayTime = audioCtx.currentTime;
+
+
+
+      socket.onopen = async () => {
+
+        streamId = crypto.randomUUID();
+
+
+
+        // Must be the very first message
+
+        socket.send(JSON.stringify({
+
+          event: "start",
+
+          stream_id: streamId,
+
+          config: { input_format: `pcm_${SAMPLE_RATE}` },
+
+        }));
+
+
+
+        setStatus("Mic starting…");
+
+        await setupMicrophone();
+
+        setupSpeechRecognition();
+
+
+
+        connectBtn.classList.add('hidden');
+
+        connectBtn.disabled = false;
+
+        disconnectBtn.classList.remove('hidden');
+
+        if (downloadTimelineBtn) downloadTimelineBtn.classList.remove('hidden');
+
+        setStatus("🟢 Live");
+
+        if (agentStateEl) { agentStateEl.classList.remove('hidden'); agentStateEl.textContent = 'Idle'; }
+
+      };
+
+
+
+      socket.onmessage = (event) => {
+
+        try {
+
+          const msg = JSON.parse(event.data);
+
+          handleServerEvent(msg);
+
+        } catch (e) {
+
+          console.warn("Non-JSON WS frame:", e);
+
+        }
+
+      };
+
+
+
+      socket.onclose = (e) => {
+
+        const reason = e.reason || "connection closed";
+
+        setStatus(`Call ended — ${reason}`);
+
+        teardown();
+
+      };
+
+
+
+      socket.onerror = (e) => {
+
+        console.error("WebSocket error", e);
+
+        setStatus("Connection error — check console");
+
+        connectBtn.disabled = false;
+
+      };
+
+
+
+    } catch (err) {
+
+      console.error(err);
+
+      setStatus("Error: " + err.message);
+
+      connectBtn.disabled = false;
+
+    }
+
+  };
+
+
+
+  // ================================================================
+
+  //  SERVER EVENT HANDLER
+
+  // ================================================================
+
+  function handleServerEvent(msg) {
+
+    // Log every incoming message for diagnostics
+
+    const eventType = msg.event ?? msg.type;
+
+    if (eventType !== 'media_output') {
+
+      console.log('[WS incoming]', eventType, JSON.stringify(msg).slice(0, 500));
+
+    }
+
+    switch (eventType) {
+
+      case "ack":
+
+        if (msg.stream_id) streamId = msg.stream_id;
+
+        break;
+
+
+
+      case "media_output":
+
+        playBase64Audio(msg.media.payload);
+
+        break;
+
+
+
+      case "clear":
+
+        clearAudioQueue();
+
+        break;
+
+
+
+      case "custom": {
+
+        const meta = msg.metadata ?? msg;
+
+        const customType = meta?.type;
+
+        ingestCustomTimeline(meta);
+
+        console.log('[custom event]', customType, meta);
+
+        if (customType === "transcript") {
+
+          if (meta.role === 'agent') {
+
+            const p = meta.partial;
+
+            if (p === true) {
+
+              appendAgentTranscriptDelta(meta.text ?? '');
+
+            } else if (p === false) {
+
+              const t = meta.text != null ? String(meta.text) : '';
+
+              if (t.trim()) {
+
+                if (agentLiveBubbleEl && agentLiveBubbleEl.isConnected) {
+
+                  const span = agentLiveBubbleEl.querySelector('.bubble-text');
+
+                  if (span) span.textContent = t;
+
+                  finalizeAgentLiveBubble();
+
+                } else {
+
+                  appendTranscript('agent', t.trim());
+
+                }
+
+              } else {
+
+                finalizeAgentLiveBubble();
+
+              }
+
+            } else {
+
+              agentTranscriptBuffer += meta.text ?? '';
+
+            }
+
+          } else {
+
+            appendTranscript(meta.role ?? 'user', meta.text ?? '');
+
+          }
+
+        } else if (customType === "agent_state" && meta.state) {
+
+          flushAgentTranscriptBuffer();
+
+          setAgentState(meta.state);
+
+          if (meta.state === 'speaking') {
+
+            agentIsSpeaking = true;
+
+            if (recognition) try { recognition.stop(); } catch (_) {}
+
+          } else if (meta.state === 'listening' || meta.state === 'thinking') {
+
+            agentIsSpeaking = false;
+
+            if (recognition && socket?.readyState === WebSocket.OPEN) try { recognition.start(); } catch (_) {}
+
+          }
+
+        } else if (customType === "tool_call") {
+
+          flushAgentTranscriptBuffer();
+
+          const toolName = meta.tool_name ?? '?';
+          const argsStr = meta.tool_args && Object.keys(meta.tool_args).length ? ' ' + JSON.stringify(meta.tool_args) : '';
+          appendEvent('Tool called: ' + toolName + argsStr);
+
+        } else if (customType === "tool_returned") {
+
+          const toolName = meta.tool_name ?? '?';
+          const resultStr = meta.result != null && meta.result !== '' ? ' → ' + String(meta.result).slice(0, 80) : '';
+          appendEvent('Tool returned: ' + toolName + resultStr);
+
+        } else if (customType === "agent_handoff") {
+
+          flushAgentTranscriptBuffer();
+
+          const nodeId = meta.node_id ?? '?';
+
+          const qId = meta.question_id != null && meta.question_id !== '' ? meta.question_id : '—';
+
+          appendEvent('Handoff → node_id: ' + nodeId + ', question_id: ' + qId + ' (screen switch)', meta);
+
+          applySectionHandoff(meta);
+
+        } else if (customType === "frontend_mode") {
+
+          applyFrontendMode(meta);
+
+        } else if (customType === "partial_relevance") {
+
+          appendEvent(`Partial relevance → ${meta.classification ?? 'unknown'}`, meta);
+
+        } else if (customType === "show_instructions" || meta?.action === "show_instructions") {
+
+          flushAgentTranscriptBuffer();
+
+          pendingInstructionsAck = 'agreed';
+
+          if (instructionsPanelTitleEl) {
+
+            instructionsPanelTitleEl.classList.add('hidden');
+
+            instructionsPanelTitleEl.textContent = '';
+
+          }
+
+          const text = meta.instructions ?? 'Please read and agree to continue.';
+
+          if (instructionsTextEl) instructionsTextEl.textContent = text;
+
+          if (instructionsAgreeBtn) instructionsAgreeBtn.textContent = 'I agree';
+
+          if (instructionsPanelEl) {
+
+            instructionsPanelEl.classList.remove('hidden');
+
+          }
+
+          appendEvent('Instructions shown — please agree to continue', meta);
+
+        } else if (customType === "frontend_error") {
+
+          handleFrontendError(meta);
+
+        } else if (customType === "TakeButtonAcknowledgemt") {
+
+          flushAgentTranscriptBuffer();
+
+          pendingInstructionsAck = 'flag_wait_ack';
+
+          if (instructionsPanelTitleEl) {
+
+            instructionsPanelTitleEl.textContent = 'Before you continue';
+
+            instructionsPanelTitleEl.classList.remove('hidden');
+
+          }
+
+          if (instructionsTextEl) {
+
+            instructionsTextEl.textContent = randomFlagWaitInstructionText();
+
+          }
+
+          if (instructionsAgreeBtn) instructionsAgreeBtn.textContent = 'OK';
+
+          if (instructionsPanelEl) {
+
+            instructionsPanelEl.classList.remove('hidden');
+
+          }
+
+          appendEvent('Flag wait — read instructions and press OK (TakeButtonAcknowledgemt)', meta);
+
+        } else if (customType === 'connector_auto_handoff_injected') {
+
+          const delaySec = meta.delay_seconds != null ? String(meta.delay_seconds) : '?';
+
+          const agentLabel = meta.agent_name ? ` [${meta.agent_name}]` : '';
+
+          const marker = meta.marker ? String(meta.marker) : '__CARTETIA_CONNECTOR_AUTO_HANDOFF__';
+
+          console.warn('[connector auto-handoff injected]', meta);
+
+          appendEvent(
+
+            `Connector auto-handoff${agentLabel}: synthetic turn (${marker}, delay=${delaySec}s)`,
+
+            meta
+
+          );
+
+        } else if (customType === 'connector_auto_end_call_injected') {
+
+          const delaySec = meta.delay_seconds != null ? String(meta.delay_seconds) : '?';
+
+          const agentLabel = meta.agent_name ? ` [${meta.agent_name}]` : '';
+
+          const moduleType = meta.module_type ? ` (${meta.module_type})` : '';
+
+          console.warn('[connector auto end_call injected]', meta);
+
+          appendEvent(
+
+            `Connector auto end_call${agentLabel}${moduleType}: delay=${delaySec}s`,
+
+            meta
+
+          );
+
+        } else {
+
+          appendEvent(`Custom: ${customType ?? 'unknown'}`, meta);
+
+        }
+
+        break;
+
+      }
+
+
+
+      case "tool_call": {
+
+        flushAgentTranscriptBuffer();
+
+        const name = msg.name ?? msg.tool_name ?? '?';
+
+        if (msg.result != null) {
+
+          pushTimelineRow('tool_returned', {
+
+            tool_name: String(name),
+
+            result: msg.result != null ? String(msg.result) : '',
+
+          });
+
+          appendEvent('Tool returned: ' + name);
+
+        } else {
+
+          pushTimelineRow('tool_call', {
+
+            tool_name: String(name),
+
+            tool_args: msg.args && typeof msg.args === 'object' ? msg.args : {},
+
+          });
+
+          if (isNextSectionHandoffTool(name)) {
+
+            pushTimelineRow('next_section_tool', {
+
+              tool_name: String(name),
+
+              tool_args: msg.args && typeof msg.args === 'object' ? msg.args : {},
+
+            });
+
+          }
+
+          appendEvent('Tool called: ' + name);
+
+        }
+
+        break;
+
+      }
+
+
+
+      case "log_event": {
+
+        const evName = msg.event_name ?? msg.event ?? '';
+
+        const evMeta = msg.metadata ?? {};
+
+        const toolName = evMeta?.metadata?.tool_name ?? evMeta?.tool_name ?? '';
+
+        if (toolName) {
+
+          appendEvent('Tool returned: ' + toolName);
+
+        } else {
+
+          appendEvent('Event: ' + evName, evMeta);
+
+        }
+
+        break;
+
+      }
+
+
+
+      default:
+
+        console.log("Server event:", eventType, msg);
+
+        appendEvent(`${eventType}`, msg);
+
+    }
+
+  }
+
+
+
+  function setAgentState(state) {
+
+    if (!agentStateEl) return;
+
+    agentStateEl.classList.remove('hidden');
+
+    const labels = { listening: 'Listening', speaking: 'Speaking', thinking: 'Thinking' };
+
+    agentStateEl.textContent = labels[state] ?? state ?? '—';
+
+  }
+
+
+
+  function finalizeAgentLiveBubble() {
+
+    if (!agentLiveBubbleEl || !agentLiveBubbleEl.isConnected) {
+
+      agentLiveBubbleEl = null;
+
+      return;
+
+    }
+
+    const inner = agentLiveBubbleEl.firstElementChild;
+
+    if (inner) {
+
+      inner.classList.remove('opacity-50', 'italic');
+
+    }
+
+    agentLiveBubbleEl = null;
+
+  }
+
+
+
+  function appendAgentTranscriptDelta(delta) {
+
+    if (!delta) return;
+
+    const placeholder = document.getElementById('transcriptPlaceholder');
+
+    if (placeholder) placeholder.remove();
+
+    if (!agentLiveBubbleEl || !agentLiveBubbleEl.isConnected) {
+
+      agentLiveBubbleEl = createBubble('agent', '', true);
+
+      transcriptDiv.appendChild(agentLiveBubbleEl);
+
+    }
+
+    const span = agentLiveBubbleEl.querySelector('.bubble-text');
+
+    if (span) span.textContent += delta;
+
+    transcriptDiv.scrollTop = transcriptDiv.scrollHeight;
+
+  }
+
+
+
+  function flushAgentTranscriptBuffer() {
+
+    finalizeAgentLiveBubble();
+
+    if (agentTranscriptBuffer.trim()) {
+
+      appendTranscript('agent', agentTranscriptBuffer.trim());
+
+      agentTranscriptBuffer = '';
+
+    }
+
+  }
+
+
+
+  function appendEvent(label, detail) {
+
+    if (!eventsLogEl) return;
+
+    const line = document.createElement('div');
+
+    line.className = 'text-gray-400';
+
+    if (detail !== undefined && detail !== null) {
+
+      const str = typeof detail === 'object' ? JSON.stringify(detail) : String(detail);
+
+      line.textContent = `${label} ${str.length > 80 ? str.slice(0, 80) + '…' : str}`;
+
+    } else {
+
+      line.textContent = label;
+
+    }
+
+    eventsLogEl.appendChild(line);
+
+    eventsLogEl.scrollTop = eventsLogEl.scrollHeight;
+
+  }
+
+
+
+  // ================================================================
+
+  //  MICROPHONE → send base64-encoded PCM to Cartesia
+
+  // ================================================================
+
+  async function setupMicrophone() {
+
+    const stream = await navigator.mediaDevices.getUserMedia({
+
+      audio: {
+
+        sampleRate: SAMPLE_RATE,
+
+        channelCount: 1,
+
+        echoCancellation: true,
+
+        noiseSuppression: true,
+
+        autoGainControl: true,
+
+      },
+
+    });
+
+
+
+    // Analyser for visualizer
+
+    analyser = audioCtx.createAnalyser();
+
+    analyser.fftSize = 256;
+
+
+
+    // AudioWorklet for raw PCM access
+
+    const processorCode = `
+
+      class PCMProcessor extends AudioWorkletProcessor {
+
+        process(inputs) {
+
+          const input = inputs[0];
+
+          if (input.length > 0) this.port.postMessage(input[0]);
+
+          return true;
+
+        }
+
+      }
+
+      registerProcessor('pcm-processor', PCMProcessor);
+
+    `;
+
+    await audioCtx.audioWorklet.addModule(
+
+      "data:text/javascript;charset=utf-8," + encodeURIComponent(processorCode)
+
+    );
+
+
+
+    sourceNode  = audioCtx.createMediaStreamSource(stream);
+
+    workletNode = new AudioWorkletNode(audioCtx, 'pcm-processor');
+
+
+
+    workletNode.port.onmessage = (e) => {
+
+      if (socket?.readyState === WebSocket.OPEN && streamId) {
+
+        socket.send(JSON.stringify({
+
+          event: "media_input",
+
+          stream_id: streamId,
+
+          media: { payload: float32ToBase64(e.data) },
+
+        }));
+
+      }
+
+    };
+
+
+
+    sourceNode.connect(analyser);
+
+    sourceNode.connect(workletNode);
+
+    workletNode.connect(audioCtx.destination);
+
+
+
+    startVisualizer();
+
+  }
+
+
+
+  // ================================================================
+
+  //  SPEECH RECOGNITION  (user-side transcript)
+
+  // ================================================================
+
+  function setupSpeechRecognition() {
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SR) {
+
+      console.warn("Web Speech API not available — user transcript disabled");
+
+      return;
+
+    }
+
+
+
+    recognition = new SR();
+
+    recognition.continuous     = true;
+
+    recognition.interimResults = true;
+
+    recognition.lang           = "en-US";
+
+
+
+    recognition.onresult = (e) => {
+
+      if (agentIsSpeaking) return;
+
+      let interim = '';
+
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+
+        const transcript = e.results[i][0].transcript;
+
+        if (e.results[i].isFinal) {
+
+          if (interimEl) { interimEl.remove(); interimEl = null; }
+
+          appendTranscript('user', transcript.trim());
+
+        } else {
+
+          interim += transcript;
+
+        }
+
+      }
+
+      if (interim) {
+
+        if (!interimEl) {
+
+          interimEl = createBubble('user', interim, /*interim=*/true);
+
+          transcriptDiv.appendChild(interimEl);
+
+        } else {
+
+          interimEl.querySelector('.bubble-text').textContent = interim;
+
+        }
+
+        transcriptDiv.scrollTop = transcriptDiv.scrollHeight;
+
+      }
+
+    };
+
+
+
+    recognition.onerror = (e) => {
+
+      if (e.error !== 'no-speech') console.warn("STT error:", e.error);
+
+    };
+
+
+
+    recognition.onend = () => {
+
+      // Auto-restart only when agent is not speaking (avoid transcribing agent into user bubble)
+
+      if (!agentIsSpeaking && socket?.readyState === WebSocket.OPEN) {
+
+        try { recognition.start(); } catch (_) {}
+
+      }
+
+    };
+
+
+
+    recognition.start();
+
+  }
+
+
+
+  // ================================================================
+
+  //  AUDIO PLAYBACK — scheduled to avoid gaps
+
+  // ================================================================
+
+  function playBase64Audio(base64Str) {
+
+    const bytes   = Uint8Array.from(atob(base64Str), c => c.charCodeAt(0));
+
+    const int16   = new Int16Array(bytes.buffer);
+
+    const float32 = new Float32Array(int16.length);
+
+    for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768.0;
+
+
+
+    const buffer = audioCtx.createBuffer(1, float32.length, SAMPLE_RATE);
+
+    buffer.copyToChannel(float32, 0);
+
+
+
+    const source = audioCtx.createBufferSource();
+
+    source.buffer = buffer;
+
+    source.connect(audioCtx.destination);
+
+
+
+    const startAt = Math.max(audioCtx.currentTime, nextPlayTime);
+
+    source.start(startAt);
+
+    nextPlayTime = startAt + buffer.duration;
+
+    audioSources.push(source);
+
+
+
+    source.onended = () => {
+
+      audioSources = audioSources.filter(s => s !== source);
+
+    };
+
+  }
+
+
+
+  function clearAudioQueue() {
+
+    audioSources.forEach(s => { try { s.stop(); } catch (_) {} });
+
+    audioSources  = [];
+
+    nextPlayTime  = audioCtx?.currentTime ?? 0;
+
+  }
+
+
+
+  // ================================================================
+
+  //  AUDIO CONVERSION  Float32 → Int16 → Base64
+
+  // ================================================================
+
+  function float32ToBase64(float32) {
+
+    const int16 = new Int16Array(float32.length);
+
+    for (let i = 0; i < float32.length; i++) {
+
+      const s = Math.max(-1, Math.min(1, float32[i]));
+
+      int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+
+    }
+
+    const bytes = new Uint8Array(int16.buffer);
+
+    let binary = '';
+
+    for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+
+    return btoa(binary);
+
+  }
+
+
+
+  // ================================================================
+
+  //  VISUALIZER
+
+  // ================================================================
+
+  function startVisualizer() {
+
+    const canvas  = document.getElementById('visualizer');
+
+    const ctx     = canvas.getContext('2d');
+
+    const bufLen  = analyser.frequencyBinCount;
+
+    const dataArr = new Uint8Array(bufLen);
+
+
+
+    function draw() {
+
+      vizFrame = requestAnimationFrame(draw);
+
+      analyser.getByteFrequencyData(dataArr);
+
+
+
+      ctx.fillStyle = '#111827';
+
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+
+
+      const barW = (canvas.width / bufLen) * 2.5;
+
+      let x = 0;
+
+      for (let i = 0; i < bufLen; i++) {
+
+        const norm  = dataArr[i] / 255;
+
+        const barH  = norm * canvas.height;
+
+        const hue   = 220 + norm * 60;
+
+        ctx.fillStyle = `hsl(${hue}, 80%, ${40 + norm * 30}%)`;
+
+        ctx.fillRect(x, canvas.height - barH, barW, barH);
+
+        x += barW + 1;
+
+      }
+
+    }
+
+    draw();
+
+  }
+
+
+
+  // ================================================================
+
+  //  TRANSCRIPT HELPERS
+
+  // ================================================================
+
+  function appendTranscript(role, text) {
+
+    const placeholder = document.getElementById('transcriptPlaceholder');
+
+    if (placeholder) placeholder.remove();
+
+
+
+    const el = createBubble(role, text, false);
+
+    transcriptDiv.appendChild(el);
+
+    transcriptDiv.scrollTop = transcriptDiv.scrollHeight;
+
+  }
+
+
+
+  function createBubble(role, text, isInterim) {
+
+    const isUser = role === 'user';
+
+    const el = document.createElement('div');
+
+    el.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+    el.innerHTML = `
+
+      <div class="max-w-xs lg:max-w-sm rounded-2xl px-4 py-2 ${
+
+        isUser
+
+          ? 'bg-blue-700 text-white'
+
+          : 'bg-gray-700 text-gray-100'
+
+      } ${isInterim ? 'opacity-50 italic' : ''}">
+
+        <span class="block text-xs opacity-50 mb-0.5">${isUser ? 'You' : 'Agent'}</span>
+
+        <span class="bubble-text">${text}</span>
+
+      </div>`;
+
+    return el;
+
+  }
+
+
+
+  document.getElementById('clearTranscript').onclick = () => {
+
+    agentTranscriptBuffer = '';
+
+    agentLiveBubbleEl = null;
+
+    transcriptDiv.innerHTML =
+
+      '<p id="transcriptPlaceholder" class="text-gray-600 text-center text-xs pt-4">Transcript will appear here once the call starts…</p>';
+
+  };
+
+
+
+  // ================================================================
+
+  //  UI / TEARDOWN
+
+  // ================================================================
+
+  function handleFrontendError(meta) {
+    const failureId = meta?.failure_id ?? 'unknown';
+    const code = meta?.code ?? '?';
+    const dedupeKey = failureId + ':' + String(code);
+    const now = Date.now();
+    if (dedupeKey === lastFrontendErrorKey && now - lastFrontendErrorAt < 5000) {
+      return;
+    }
+    lastFrontendErrorKey = dedupeKey;
+    lastFrontendErrorAt = now;
+
+    const message = meta?.message || 'Something went wrong. Please try rejoining.';
+    if (frontendErrorMessage) frontendErrorMessage.textContent = message;
+    if (frontendErrorCode) frontendErrorCode.textContent = 'Error ' + code;
+    if (frontendErrorBanner) {
+      frontendErrorBanner.classList.remove('hidden');
+      if ((meta?.severity || 'fatal') === 'warning') {
+        frontendErrorBanner.classList.remove('border-red-500/60', 'bg-red-950/80');
+        frontendErrorBanner.classList.add('border-amber-500/60', 'bg-amber-950/80');
+      }
+    }
+    setStatus('Error ' + code + ': ' + message.slice(0, 80));
+    appendEvent('frontend_error → ' + failureId + ' (' + code + ')', meta);
+
+    const severity = meta?.severity || 'fatal';
+    if (severity === 'fatal') {
+      if (recognition) try { recognition.stop(); } catch (_) {}
+      agentIsSpeaking = true;
+    }
+  }
+
+  function hideFrontendError() {
+    if (frontendErrorBanner) {
+      frontendErrorBanner.classList.add('hidden');
+      frontendErrorBanner.classList.remove('border-amber-500/60', 'bg-amber-950/80');
+      frontendErrorBanner.classList.add('border-red-500/60', 'bg-red-950/80');
+    }
+    lastFrontendErrorKey = '';
+    lastFrontendErrorAt = 0;
+  }
+
+  function setStatus(text) {
+
+    statusDiv.textContent = text;
+
+  }
+
+
+
+  function teardown() {
+
+    pendingInstructionsAck = null;
+    hideFrontendError();
+    hideFormMode();
+
+    if (instructionsPanelTitleEl) {
+
+      instructionsPanelTitleEl.classList.add('hidden');
+
+      instructionsPanelTitleEl.textContent = '';
+
+    }
+
+    if (instructionsAgreeBtn) instructionsAgreeBtn.textContent = 'I agree';
+
+    if (instructionsPanelEl) instructionsPanelEl.classList.add('hidden');
+
+    if (recognition)  { try { recognition.stop(); } catch (_) {} recognition = null; }
+
+    if (workletNode)  { workletNode.disconnect(); workletNode = null; }
+
+    if (sourceNode)   { sourceNode.disconnect();  sourceNode  = null; }
+
+    if (vizFrame)     { cancelAnimationFrame(vizFrame); vizFrame = null; }
+
+    clearAudioQueue();
+
+    if (socket && socket.readyState !== WebSocket.CLOSED) {
+
+      socket.close(1000, "session completed");
+
+    }
+
+    socket       = null;
+
+    streamId     = null;
+
+    interimEl    = null;
+
+    nextPlayTime = 0;
+
+    agentTranscriptBuffer = '';
+
+    agentLiveBubbleEl = null;
+
+    agentIsSpeaking = false;
+
+
+
+    connectBtn.classList.remove('hidden');
+
+    connectBtn.disabled = false;
+
+    disconnectBtn.classList.add('hidden');
+
+    if (downloadTimelineBtn) downloadTimelineBtn.classList.add('hidden');
+
+    resetVoiceTimeline();
+
+    resetSectionScreen();
+
+    if (agentStateEl) { agentStateEl.classList.add('hidden'); agentStateEl.textContent = '—'; }
+
+  }
+
+
+
+  disconnectBtn.onclick = () => {
+
+    teardown();
+
+    setStatus("Call ended");
+
+  };
+
+
+
+  if (downloadTimelineBtn) {
+
+    downloadTimelineBtn.onclick = () => downloadVoiceTimelineNdjson();
+
+  }
+
+  </script>
+
+</body>
+
+</html>
+
+ 

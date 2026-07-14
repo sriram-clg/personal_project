@@ -1,0 +1,15 @@
+[project]
+name = "next-gen-screener-cartesia"
+version = "1.0.0"
+description = "Config-driven voice interview flows for Cartesia Line (Langfuse prompts, LiteLLM, optional Mongo resume)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "braintrust>=0.19.0",
+    "cartesia-line==0.2.10",
+    "langfuse>=4.6.1",
+    "motor",
+    "pymongo>=4.6",
+    "tqdm>=4.66",
+    "typing-extensions>=4.0",
+]

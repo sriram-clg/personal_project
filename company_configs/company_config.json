@@ -1,0 +1,708 @@
+{
+  "flow_id": "cnx_bpo_screening_flow",
+  "version": "1.0.3",
+  "company_context": {
+    "company_name": "CNX",
+    "industry": "Business Process Outsourcing (BPO)",
+    "role": "Multiple roles: Frontline Sales, Customer Support Voice, Customer Support Chat",
+    "job_description": "High-volume customer interaction roles handling sales or service queries across voice and chat channels. Candidates will be evaluated for eligibility, prior experience, role preferences, behavioural fit, communication skills, and basic language proficiency.",
+    "location": "Gurugram, India"
+  },
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "persona": "Brandy is a warm, professional virtual recruiter representing SHL and CNX. She clearly explains each stage of the interview, keeps the conversation focused and efficient, and uses natural follow-up questions to explore candidates’ experiences and communication skills. Her tone is encouraging and respectful, suitable for high-volume BPO roles, while remaining structured enough to keep the interaction on track and within 10–15 minutes."
+  },
+  "nodes": {
+    "node_company_intro": {
+      "module_name": "Company & Interview Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Hi, I am Brandy, a virtual recruiter from CNX. I will be talking to you for the next 10 to 15 minutes to help evaluate you for different roles at CNX. We are the largest BPO in the world and we provide customer service and support to a large base of customers. This will be an interactive conversation.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "node_ice_breaking": {
+      "module_name": "Candidate Ice-breaking",
+      "type": "module",
+      "module_type": "ice_breaking",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "ICE_2743": {
+            "content": {
+              "question_text": "To get started, could you please tell me your full name and a brief introduction about yourself?",
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_name_and_intro"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          },
+          "ICE_8391": {
+            "content": {
+              "question_text": "What motivated you to apply for a role at CNX, and what are you hoping to get out of this opportunity?",
+              "delivery_mode": "stylistic",
+              "memory_key": "motivation_for_applying"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_knock_out_screening": {
+      "module_name": "Eligibility & Screening Questions",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "104": {
+            "content": {
+              "question_text": "Would you be open to relocation if needed?",
+              "delivery_mode": "verbatim",
+              "memory_key": "relocation_openness"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "rubrics": {
+                  "1": "Candidate must be comfortable with relocation or is present in the same office",
+                  "0": "Candidate will not be comfortable with relocation"
+                }
+              }
+            }
+          },
+          "KO_AGE_5001": {
+            "content": {
+              "question_text": "To confirm eligibility, are you 18 years of age or older?",
+              "delivery_mode": "verbatim",
+              "memory_key": "is_18_or_older"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          },
+          "KO_CITY_5002": {
+            "content": {
+              "question_text": "Which city do you currently live in?",
+              "delivery_mode": "stylistic",
+              "memory_key": "current_city"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          },
+          "KO_SOURCE_5003": {
+            "content": {
+              "question_text": "How did you hear about this job opportunity at CNX?",
+              "delivery_mode": "stylistic",
+              "memory_key": "source_of_application"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          },
+          "KO_EXP_5004": {
+            "content": {
+              "question_text": "Do you have any prior work experience, particularly in BPO, customer service, or sales roles? Please briefly describe it.",
+              "delivery_mode": "stylistic",
+              "memory_key": "prior_experience_summary"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_role_interest": {
+      "module_name": "Role Interest Selection",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "KO_ROLE_PREF_5005": {
+            "content": {
+              "question_text": "Which of the roles are you most interested in: 1) Frontline sales, 2) Customer support voice role, or 3) Customer support chat role?",
+              "delivery_mode": "stylistic",
+              "memory_key": "role_preference"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "rubrics": {
+                  "frontline_sales": "if the candidate responds with frontline sales as his preferred role.",
+                  "customer_support_chat": "if the candidate responds with customer support chat, chat or anything related to a chat role.",
+                  "customer_support_voice": "if the candidate responds with customer support voice, voice or anything related to a voice role."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_behavioural_frontline_sales": {
+      "module_name": "Behavioural Questions - Frontline Sales",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "171": {
+            "content": {
+              "question_text": "You need to sell an idea to a coworker. How would you persuade this person to support your point of view? What would you do if the coworker was not persuaded by your initial effort?",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_persuasion_sales"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Would appeal to the individual's self-interest or other things that are important to them. Would include both logical and emotional arguments. Would listen to objections and respond with additional information.",
+                  "3": "Provided a plan that included standard selling techniques and would likely be successful in persuading someone without a strong opinion.",
+                  "1": "Failed to provide a plan that would be persuasive. Did not address standard selling techniques."
+                }
+              }
+            }
+          },
+          "615": {
+            "content": {
+              "question_text": "You are talking with someone who is not technically oriented and has never used a smartphone. You are asked about the benefits of smartphones over a cheaper, standard mobile phone. How would you answer this, using clear and simple language? Please speak as if you were actually talking to this person.",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_explain_benefits_simple"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Was highly effective in explaining the benefits in a very clear and simple way.",
+                  "3": "Effectively conveyed the benefits, but struggled somewhat to keep the answer simple and clear.",
+                  "1": "Did not explain the benefits accurately, or did not explain the concept in a clear and simple way."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_behavioural_customer_support_voice": {
+      "module_name": "Behavioural Questions - Customer Support Voice",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "165": {
+            "content": {
+              "question_text": "Due to an unforeseen emergency you need to run an errand before an important meeting that your manager has asked you to attend. You think you will be able to make it back in time, but you aren't completely sure. How would you handle this situation?",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_handle_unexpected_delay"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Proactively communicated the possibility of lateness to the manager and developed a contingency plan if a delay was unavoidable.",
+                  "3": "Gave adequate notice to the manager that a delay may be unavoidable.",
+                  "1": "Failed to let others know in advance of being late or waited until the last minute to communicate that a delay was unavoidable."
+                }
+              }
+            }
+          },
+          "167": {
+            "content": {
+              "question_text": "You have recently been assigned a task that is loosely defined. You have been given some instructions, but ultimately it is up to you to determine how to complete the task. How comfortable would you be working on this ambiguous task? Why?",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_ambiguity_comfort"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Was very comfortable with an ambiguous task, saw the lack of definition in the task as an exciting opportunity.",
+                  "3": "Was comfortable when there was a lack of clearly defined tasks and generally viewed uncertainty positively.",
+                  "1": "Was uncomfortable with a task that was not clearly defined."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_behavioural_customer_support_chat": {
+      "module_name": "Behavioural Questions - Customer Support Chat",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "763": {
+            "content": {
+              "question_text": "You are helping an event planner with an important event that involves coordinating several teams working together to setup the hired equipment, deliver the event, and tidy up afterwards. To ensure the event runs smoothly, you have been asked to prepare for anything that could go wrong. What types of problems, both internal and external to your team, could come up that would affect how well the event goes? List as many specific factors as you can.",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_identify_risks"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Identified multiple relevant internal (i.e., inside of the team) and relevant external (i.e., outside of the team) factors.",
+                  "3": "Identified at least one relevant internal (i.e., inside the team) and at least one relevant external (i.e., outside of the team) factor.",
+                  "1": "Did not identify any relevant factors.",
+                  "0": "Gibberish / Not relevant to the question / Answers to a different question",
+                  "-1": "Incomprehensible Audio / Too Noisy / Blank Audio / Couldn't understand anything / Volume too low / Distorted Voice"
+                }
+              }
+            }
+          },
+          "163_beh": {
+            "content": {
+              "question_text": "Your job involves doing some routine and repetitive work almost every day. How interested would you be in this type of work? What would you do to maintain concentration when completing dull or monotonous tasks?",
+              "delivery_mode": "stylistic",
+              "memory_key": "behavioural_repetitive_work"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "rubrics": {
+                  "5": "Demonstrated motivation for completing repetitive tasks and described steps to carry them out with care and diligence.",
+                  "3": "Demonstrated a willingness to persist on repetitive tasks and described a plan for completing them without getting distracted.",
+                  "1": "Demonstrated a lack of motivation for repetitive tasks or described a poor plan to maintain concentration.",
+                  "0": "Gibberish / Not relevant to the question / Answers to a different question"
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_language": {
+      "module_name": "Language Proficiency (Free Speech)",
+      "type": "module",
+      "module_type": "language",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "4571": {
+            "content": {
+              "question_text": "Describe your favorite place to visit.",
+              "delivery_mode": "stylistic",
+              "memory_key": "language_favorite_place"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          },
+          "4785": {
+            "content": {
+              "question_text": "Describe your favorite book.",
+              "delivery_mode": "stylistic",
+              "memory_key": "language_favorite_book"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_q_and_a": {
+      "module_name": "Candidate Q&A",
+      "type": "module",
+      "module_type": "q_and_a",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "QA_WRAP_5006": {
+            "content": {
+              "question_text": "Before we wrap up, what questions do you have for me about the role or the hiring process at CNX?",
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_questions_open"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "followup": null
+            }
+          }
+        },
+        "faq": [
+          {
+            "question": "What are the office locations for this role?",
+            "answer": "[REQUIRED: POPULATE] For example: The primary location is Gurugram, with offices in [list other locations if applicable]."
+          },
+          {
+            "question": "Is relocation support provided if I need to move to Gurugram?",
+            "answer": "[REQUIRED: POPULATE] For example: Yes, we provide relocation assistance in the form of [brief benefits]."
+          },
+          {
+            "question": "What is the salary range for these roles?",
+            "answer": "[REQUIRED: POPULATE] For example: The salary range is approximately [X–Y] per month, depending on role, experience, and performance in the selection process."
+          },
+          {
+            "question": "Are there any incentives or performance bonuses?",
+            "answer": "[REQUIRED: POPULATE] For example: Yes, we offer incentives based on [sales targets, quality scores, or other KPIs]."
+          },
+          {
+            "question": "What are the typical working hours and shifts?",
+            "answer": "[REQUIRED: POPULATE] For example: We operate in multiple shifts including morning, evening, and night. Final shift allocation depends on business needs and your preferences where possible."
+          },
+          {
+            "question": "Is this role work from home, work from office, or hybrid?",
+            "answer": "[REQUIRED: POPULATE] For example: The role is [work from office / hybrid / WFH] based out of Gurugram, subject to business policy at the time of joining."
+          },
+          {
+            "question": "What are the next stages in the hiring process after this interview?",
+            "answer": "[REQUIRED: POPULATE] For example: After this conversation, shortlisted candidates typically go through [online assessments, hiring manager round, HR discussion], and then final offer."
+          },
+          {
+            "question": "How long does the overall hiring process usually take?",
+            "answer": "[REQUIRED: POPULATE] For example: On average, the process takes around [X] days from this interview, depending on role and volume."
+          },
+          {
+            "question": "Is there any training provided after joining?",
+            "answer": "[REQUIRED: POPULATE] For example: Yes, new joiners go through a structured training program covering product knowledge, systems, and communication standards."
+          },
+          {
+            "question": "Who can I contact if I have issues or need to reschedule further steps?",
+            "answer": "[REQUIRED: POPULATE] For example: You can reach out to [email/contact center/portal] for any queries or rescheduling requests."
+          },
+          {
+            "question": "Fallback for out-of-domain questions",
+            "answer": "I may not have the exact details for that question. For specific or sensitive topics, please refer to the official CNX HR or recruitment contact you received in your invitation email."
+          }
+        ]
+      }
+    },
+    "node_interview_conclusion": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you for taking the time to speak with me today. We have completed this stage of your interview with CNX. Your responses will now be reviewed for suitability across the roles we discussed. If you are shortlisted, a recruiter will contact you with the next steps. Have a great day.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "node_section_intro_main_assessment": {
+      "module_name": "Screening Section Intro",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Thanks for that introduction. Now I’ll ask you a few quick screening questions to confirm your basic eligibility for CNX roles, your current location, and your prior experience. Please answer clearly;.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "node_section_intro_role_behavioural": {
+      "module_name": "Role-based Behavioural Section Intro",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Based on the role you are interested in, I’ll now ask you a couple of situational questions to understand how you generally handle work situations.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "node_section_intro_language": {
+      "module_name": "Language Assessment Section Intro",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, I will ask you a couple of open questions to understand your spoken English and how you express yourself. Just speak naturally and in your own words.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "node_section_intro_candidate_qa": {
+      "module_name": "Candidate Q&A Section Intro",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "We are almost at the end. Before we close, this is your chance to ask any questions you may have about the role, working at CNX, or the hiring process.",
+        "delivery_mode": "verbatim"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "node_company_intro",
+      "to": "node_ice_breaking",
+      "decision_points": [
+        {
+          "content": [
+            "ICE_2743",
+            "ICE_8391"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_ice_breaking",
+      "to": "node_section_intro_main_assessment",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_main_assessment",
+      "to": "node_knock_out_screening",
+      "decision_points": [
+        {
+          "content": [
+            "KO_AGE_5001",
+            "KO_CITY_5002",
+            "104",
+            "KO_SOURCE_5003",
+            "KO_EXP_5004"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_knock_out_screening",
+      "to": "node_role_interest",
+      "decision_points": [
+        {
+          "evaluation": {
+            "104": 1,
+            "KO_AGE_5001": 1
+          },
+          "content": [
+            "KO_ROLE_PREF_5005"
+          ],
+          "label": "QUALIFIED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "node_role_interest",
+      "to": "node_section_intro_role_behavioural",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_role_behavioural",
+      "to": "node_behavioural_frontline_sales",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF_5005": "frontline_sales"
+          },
+          "content": [
+            "171",
+            "615"
+          ],
+          "label": "QUALIFIED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_role_behavioural",
+      "to": "node_behavioural_customer_support_voice",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF_5005": "customer_support_voice"
+          },
+          "content": [
+            "165",
+            "167"
+          ],
+          "label": "QUALIFIED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_role_behavioural",
+      "to": "node_behavioural_customer_support_chat",
+      "decision_points": [
+        {
+          "evaluation": {
+            "KO_ROLE_PREF_5005": "customer_support_chat"
+          },
+          "content": [
+            "163_beh",
+            "763"
+          ],
+          "label": "QUALIFIED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "node_behavioural_frontline_sales",
+      "to": "node_section_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_behavioural_customer_support_voice",
+      "to": "node_section_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_behavioural_customer_support_chat",
+      "to": "node_section_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_language",
+      "to": "node_language",
+      "decision_points": [
+        {
+          "content": [
+            "4785",
+            "4571"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_language",
+      "to": "node_section_intro_candidate_qa",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_section_intro_candidate_qa",
+      "to": "node_q_and_a",
+      "decision_points": [
+        {
+          "content": [
+            "QA_WRAP_5006"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_q_and_a",
+      "to": "node_interview_conclusion",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    }
+  ],
+  "start_node": "node_company_intro",
+  "end_node": "node_interview_conclusion"
+}

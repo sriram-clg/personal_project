@@ -1,0 +1,1140 @@
+{
+    "id": "ac_b3fee850-179e-4f96-94e9-2f5bdde548ff",
+    "agent_id": "agent_93M9da5nAbYJqiHLwC6F8T",
+    "agent_name": "production-agent",
+    "start_time": "2026-04-30T16:54:56.676344Z",
+    "end_time": "2026-04-30T17:04:45.444034Z",
+    "transcript": [
+      {
+        "role": "system",
+        "start_timestamp": 9.878901702,
+        "end_timestamp": 9.878901702,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2.671001013368368,
+          "timestamp": 9.878901702
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Welcome. I am a virtual recruiter for Magnolia's Restaurant Group. I will spend the next few minutes explaining what to expect and then guide you through a short role play exercise. You will be given a role, some general instructions, and details about the situation before the conversation begins. Your goal is to respond as the person in that role, based on the situation You may receive additional information to guide your responses. Treat the scenario like a conversation with a real person and respond as you would in a similar situation at work.",
+        "start_timestamp": 10.029454978,
+        "end_timestamp": 39.659053983,
+        "tts_ttfb": 0.14974570274353027
+      },
+      {
+        "role": "system",
+        "start_timestamp": 43.495764258,
+        "end_timestamp": 43.495764258,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1074.4785610004328,
+          "timestamp": 43.495764258
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 43.569745346,
+        "end_timestamp": 43.569745346,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1167.1692660311237,
+          "timestamp": 43.569745346
+        }
+      },
+      {
+        "role": "user",
+        "text": "Okay.",
+        "start_timestamp": 44.114552057,
+        "end_timestamp": 44.921514038
+      },
+      {
+        "role": "system",
+        "start_timestamp": 164.358160679,
+        "end_timestamp": 164.358160679,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2.379804034717381,
+          "timestamp": 164.358160679
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Here's my voucher—could you please apply it to the bill?",
+        "start_timestamp": 164.47616332,
+        "end_timestamp": 167.106567795,
+        "tool_calls": [
+          {
+            "name": "next_section_node_role_play_waiter",
+            "arguments": {
+              "acknowledgement": "Thank you; we’ll now move into the role play portion of the assessment."
+            },
+            "id": "17687"
+          },
+          {
+            "name": "next_section_node_role_play_waiter",
+            "arguments": {
+              "acknowledgement": "Thank you; we’ll now move into the role play portion of the assessment."
+            },
+            "result": "success",
+            "id": "17689"
+          }
+        ],
+        "tts_ttfb": 0.116912841796875
+      },
+      {
+        "role": "system",
+        "start_timestamp": 169.64736799,
+        "end_timestamp": 169.64736799,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.17176801338791847,
+          "timestamp": 169.64736799
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 172.198000561,
+        "end_timestamp": 172.198000561,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.12642296496778727,
+          "timestamp": 172.198000561
+        }
+      },
+      {
+        "role": "user",
+        "text": "I understand that you... you'd like to use the voucher, and I'm really glad that you brought it in. But, unfortunately, I'm not able to apply it to this bill because it's only valid for the two course menu, and it needs to be presented before ordering. And I I know that's frustrating, and I'm really sorry for the inconvenience. But what I can do is make sure that you'll be able to use it on your next visit within the valid time frame.",
+        "start_timestamp": 172.157760743,
+        "end_timestamp": 193.067838633
+      },
+      {
+        "role": "system",
+        "start_timestamp": 195.33994508,
+        "end_timestamp": 195.33994508,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1206.1105969478376,
+          "timestamp": 195.33994508
+        }
+      },
+      {
+        "role": "user",
+        "text": "or I can check if there's anything else I can do for you.",
+        "start_timestamp": 194.098776738,
+        "end_timestamp": 196.423209402
+      },
+      {
+        "role": "user",
+        "text": "do to help you today.",
+        "start_timestamp": 197.079812501,
+        "end_timestamp": 197.871692408
+      },
+      {
+        "role": "system",
+        "start_timestamp": 200.047578022,
+        "end_timestamp": 200.047578022,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1613.740439992398,
+          "timestamp": 200.047578022
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 200.054305567,
+        "end_timestamp": 200.054305567,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 1614.0233679907396,
+          "timestamp": 200.054305567
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 200.454484119,
+        "end_timestamp": 200.454484119,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2014.946386043448,
+          "timestamp": 200.454484119
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 200.454755585,
+        "end_timestamp": 200.454755585,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2017.592046991922,
+          "timestamp": 200.454755585
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I see. I’ll be honest, I should have read the small print more carefully, so that part’s on me. But if this offer is only valid on a specific 2‑course option and has to be shown upfront, why wasn’t it mentioned when I was ordering? I booked and sat down, looked at the menus here, and no one pointed out there was a particular 2‑course deal tied to this voucher.",
+        "start_timestamp": 200.235583565,
+        "end_timestamp": 216.830535093,
+        "tool_calls": [
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 1,
+              "reason": "Presented the voucher and asked for it to be applied to the bill."
+            },
+            "id": "25350"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 1,
+              "reason": "Presented the voucher and asked for it to be applied to the bill."
+            },
+            "id": "25352"
+          }
+        ],
+        "tts_ttfb": 0.1802229881286621
+      },
+      {
+        "role": "system",
+        "start_timestamp": 219.370617228,
+        "end_timestamp": 219.370617228,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.4232139908708632,
+          "timestamp": 219.370617228
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 225.462467219,
+        "end_timestamp": 225.462467219,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1088.7929909513332,
+          "timestamp": 225.462467219
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 227.115395893,
+        "end_timestamp": 227.115395893,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 2742.1881560003385,
+          "timestamp": 227.115395893
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 227.355873684,
+        "end_timestamp": 227.355873684,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2981.91134899389,
+          "timestamp": 227.355873684
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 227.361048117,
+        "end_timestamp": 227.361048117,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2982.7340960036963,
+          "timestamp": 227.361048117
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "I’m not trying to be difficult, I just want to understand. If the voucher only works a certain way, it would have really helped if someone had said that when I was choosing my meal. Can you explain why that isn’t mentioned to customers at the time of ordering?",
+        "start_timestamp": 227.238832794,
+        "end_timestamp": 237.588842854,
+        "tool_calls": [
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "silence_timeout",
+              "user_response": "__CARTETIA_NO_USER_RESPONSE__"
+            },
+            "id": "27060"
+          },
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "silence_timeout",
+              "user_response": "__CARTETIA_NO_USER_RESPONSE__"
+            },
+            "result": "Role-play safety retry recorded (1 of 5). Stay in character; respond naturally to redirect back to the scenario. Do not mention tools, retries, or classifications. This tool did not produce a scripted line to read verbatim.",
+            "id": "27062"
+          }
+        ],
+        "tts_ttfb": 0.11687874794006348
+      },
+      {
+        "role": "system",
+        "start_timestamp": 240.12995879,
+        "end_timestamp": 240.12995879,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.4435140290297568,
+          "timestamp": 240.12995879
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 246.29841149,
+        "end_timestamp": 246.29841149,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1167.4108249717392,
+          "timestamp": 246.29841149
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 250.061104878,
+        "end_timestamp": 250.061104878,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 4926.535214995965,
+          "timestamp": 250.061104878
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 250.075300421,
+        "end_timestamp": 250.075300421,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.6558810127899051,
+          "timestamp": 250.075300421
+        }
+      },
+      {
+        "role": "user",
+        "text": "I... yeah. I can understand why that would be frustrating, and I'm really so sorry, um, that it wasn't mentioned earlier. But the voucher is something that guests usually bring in with them, and they present it before ordering. So it's not always something that we're able to flag unless we know that you have one. I really do apologize for the inconvenience, and I'll definitely share that feedback with my team, um, so that we could be better about mentioning current officers when, uh, current offers, uh, when possible.",
+        "start_timestamp": 249.146729748,
+        "end_timestamp": 274.278229062
+      },
+      {
+        "role": "system",
+        "start_timestamp": 275.906977847,
+        "end_timestamp": 275.906977847,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1036.755730980076,
+          "timestamp": 275.906977847
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 277.637057779,
+        "end_timestamp": 277.637057779,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 2767.9627999896184,
+          "timestamp": 277.637057779
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 278.631095179,
+        "end_timestamp": 278.631095179,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3754.4386030058376,
+          "timestamp": 278.631095179
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 278.635038276,
+        "end_timestamp": 278.635038276,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3754.6483300393447,
+          "timestamp": 278.635038276
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Right, I get that you can’t read minds, and I do appreciate you apologizing. Given all that, though, I’ve still had a three‑course meal tonight, and the voucher is for 20% off a two‑course meal. It seems reasonable to just apply the 20% to any two of the three courses I had and leave the third at full price. That way you’re respecting the “2‑course” part of the offer, and I’m not completely missing out just because I didn’t show this at the start. Could you do that?",
+        "start_timestamp": 277.817946736,
+        "end_timestamp": 296.271412475,
+        "tool_calls": [
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "silence_timeout",
+              "user_response": "__CARTETIA_NO_USER_RESPONSE__"
+            },
+            "id": "28738"
+          },
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "silence_timeout",
+              "user_response": "__CARTETIA_NO_USER_RESPONSE__"
+            },
+            "result": "Role-play safety retry recorded (2 of 5). Stay in character; respond naturally to redirect back to the scenario. Do not mention tools, retries, or classifications. This tool did not produce a scripted line to read verbatim.",
+            "id": "28740"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 2,
+              "reason": "Acknowledged not reading the voucher fully and questioned why staff didn’t mention the offer when ordering."
+            },
+            "id": "28810"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 2,
+              "reason": "Acknowledged not reading the voucher fully and questioned why staff didn’t mention the offer when ordering."
+            },
+            "id": "28812"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 2,
+              "reason": "Acknowledged not reading the voucher fully and questioned why staff didn’t mention the offer at ordering."
+            },
+            "id": "30292"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 2,
+              "reason": "Acknowledged not reading the voucher fully and questioned why staff didn’t mention the offer at ordering."
+            },
+            "id": "30294"
+          }
+        ],
+        "tts_ttfb": 0.16862988471984863
+      },
+      {
+        "role": "system",
+        "start_timestamp": 298.812801432,
+        "end_timestamp": 298.812801432,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.152643992099911,
+          "timestamp": 298.812801432
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 299.158904955,
+        "end_timestamp": 299.158904955,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.7034569862298667,
+          "timestamp": 299.158904955
+        }
+      },
+      {
+        "role": "user",
+        "text": "Unfortunately, I'm not able to do that because this is specifically for the two course meal. Um, it wouldn't... there's no way for us to be able to use it towards the three course meal. I'm very sorry about this, but is there possible, um, you know, I can apply it for the next time? And like I said, it's going on in the future. I'll talk to the team, and we'll, you know, make sure that we can start, uh, reminding people ahead of time. I'm so sorry for this inconvenience.",
+        "start_timestamp": 299.118996597,
+        "end_timestamp": 325.746890073
+      },
+      {
+        "role": "system",
+        "start_timestamp": 327.722545023,
+        "end_timestamp": 327.722545023,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1222.0536470413208,
+          "timestamp": 327.722545023
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 329.690670856,
+        "end_timestamp": 329.690670856,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3188.4115550201386,
+          "timestamp": 329.690670856
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "I hear",
+        "start_timestamp": 329.851102239,
+        "end_timestamp": 330.304076833,
+        "tool_calls": [
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 3,
+              "reason": "Proposed applying the 20% discount to any two of the three courses as a compromise."
+            },
+            "id": "34749"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 3,
+              "reason": "Proposed applying the 20% discount to any two of the three courses as a compromise."
+            },
+            "id": "34751"
+          }
+        ],
+        "tts_ttfb": 0.15474915504455566
+      },
+      {
+        "role": "system",
+        "start_timestamp": 330.345659056,
+        "end_timestamp": 330.345659056,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.8567009936086833,
+          "timestamp": 330.345659056
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 330.350960281,
+        "end_timestamp": 330.350960281,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.8475080248899758,
+          "timestamp": 330.350960281
+        }
+      },
+      {
+        "role": "user",
+        "text": "I can",
+        "start_timestamp": 330.302707591,
+        "end_timestamp": 331.397484253
+      },
+      {
+        "role": "system",
+        "start_timestamp": 333.626411474,
+        "end_timestamp": 333.626411474,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1530.1760740112513,
+          "timestamp": 333.626411474
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 333.633684517,
+        "end_timestamp": 333.633684517,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 1530.518027022481,
+          "timestamp": 333.633684517
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 335.030190474,
+        "end_timestamp": 335.030190474,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1186.6322120185941,
+          "timestamp": 335.030190474
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 337.080335317,
+        "end_timestamp": 337.080335317,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3235.563207010273,
+          "timestamp": 337.080335317
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 338.365224946,
+        "end_timestamp": 338.365224946,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 4518.219802004751,
+          "timestamp": 338.365224946
+        }
+      },
+      {
+        "role": "user",
+        "text": "I can also, um, extend this voucher specifically for you because of this issue. I can extend it for up to one week so that you'll have, like, one week longer to use it.",
+        "start_timestamp": 333.808348434,
+        "end_timestamp": 343.079591234
+      },
+      {
+        "role": "system",
+        "start_timestamp": 345.061131899,
+        "end_timestamp": 345.061131899,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1213.5464770253748,
+          "timestamp": 345.061131899
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 347.06896924,
+        "end_timestamp": 347.06896924,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3222.868209006265,
+          "timestamp": 347.06896924
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 348.217649567,
+        "end_timestamp": 348.217649567,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 4365.142524999101,
+          "timestamp": 348.217649567
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 348.222995718,
+        "end_timestamp": 348.222995718,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 4365.32325099688,
+          "timestamp": 348.222995718
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I appreciate you trying to do something, but adding just one week doesn’t really solve it for me. The wording on this voucher just says “20% off a 2‑course meal at Magnolia’s” — it doesn’t say anything about a specific set menu, and I only found out about the different menu options once I was already here and ordering. From my side, it’s not obvious at all that it wouldn’t apply to what I had tonight. Given that, is there really no flexibility to either apply the discount to two of my three courses today, or be a bit more generous with the extension?",
+        "start_timestamp": 347.329236621,
+        "end_timestamp": 374.074233118,
+        "tool_calls": [
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "incoherent_input",
+              "user_response": "I can"
+            },
+            "id": "35710"
+          },
+          {
+            "name": "ask_retry_role_play",
+            "arguments": {
+              "classification": "incoherent_input",
+              "user_response": "I can"
+            },
+            "result": "Role-play safety retry recorded (3 of 5). Stay in character; respond naturally to redirect back to the scenario. Do not mention tools, retries, or classifications. This tool did not produce a scripted line to read verbatim.",
+            "id": "35712"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 4,
+              "reason": "Highlighted that the voucher wording does not specify a set menu and that she only learned about different menu options upon arrival."
+            },
+            "id": "36402"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 4,
+              "reason": "Highlighted that the voucher wording does not specify a set menu and that she only learned about different menu options upon arrival."
+            },
+            "id": "36404"
+          }
+        ],
+        "tts_ttfb": 0.25223803520202637
+      },
+      {
+        "role": "system",
+        "start_timestamp": 374.12278164,
+        "end_timestamp": 374.12278164,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.6658990061841905,
+          "timestamp": 374.12278164
+        }
+      },
+      {
+        "role": "user",
+        "text": "I... I'm so sorry, but this is specifically as it says on there is for the two course meal. It doesn't say on there you can get a three course meal, and we'll take two courses off it. It only applies to the two course meal, and I understand this is frustrating. Um, it's it's... I'm not gonna be able to do that. Is there anything else that you think, uh, I could do to help you? Like, maybe, um, make it the extension a little bit longer than a week?",
+        "start_timestamp": 374.073218548,
+        "end_timestamp": 397.099255921
+      },
+      {
+        "role": "system",
+        "start_timestamp": 399.108630177,
+        "end_timestamp": 399.108630177,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1351.6348229604773,
+          "timestamp": 399.108630177
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 401.191655108,
+        "end_timestamp": 401.191655108,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3432.3603219818324,
+          "timestamp": 401.191655108
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 402.147440895,
+        "end_timestamp": 402.147440895,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 4373.5376370023005,
+          "timestamp": 402.147440895
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 402.147481866,
+        "end_timestamp": 402.147481866,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 4376.385543029755,
+          "timestamp": 402.147481866
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "I understand your position, but you’ve now said twice that you “can’t” do anything on today’s bill, even though there clearly is some discretion around the voucher. I’m here quite often, I spend good money with you, and I don’t think I’m asking for anything unreasonable. I’d like to speak to your manager, please. The only way to make this right for me today is to either apply the 20% discount to 2 of the 3 courses on my bill, or extend my voucher’s validity so I can use it on a different occasion. As you can see it expires in a few days, and I’m certainly not going to travel all the way here for at least another 4–5 weeks.",
+        "start_timestamp": 401.821686097,
+        "end_timestamp": 431.3843024,
+        "tool_calls": [
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 5,
+              "reason": "Stated intention to speak to the manager and laid out the two acceptable resolutions: apply 20% to 2 of 3 courses today or extend voucher long enough to use on a later visit."
+            },
+            "id": "41391"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 5,
+              "reason": "Stated intention to speak to the manager and laid out the two acceptable resolutions: apply 20% to 2 of 3 courses today or extend voucher long enough to use on a later visit."
+            },
+            "id": "41393"
+          }
+        ],
+        "tts_ttfb": 0.6236109733581543
+      },
+      {
+        "role": "system",
+        "start_timestamp": 431.433379525,
+        "end_timestamp": 431.433379525,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.9520130008459091,
+          "timestamp": 431.433379525
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 431.433489104,
+        "end_timestamp": 431.433489104,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.4090840122662485,
+          "timestamp": 431.433489104
+        }
+      },
+      {
+        "role": "user",
+        "text": "As I told you, I I can extend it for the week. Um, I I I may be able to extend it. You set up to five weeks. So let me see if I can extend it for five weeks. Would that satisfy you?",
+        "start_timestamp": 431.383279423,
+        "end_timestamp": 440.913815368
+      },
+      {
+        "role": "system",
+        "start_timestamp": 442.881483323,
+        "end_timestamp": 442.881483323,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1374.130634998437,
+          "timestamp": 442.881483323
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 444.876671847,
+        "end_timestamp": 444.876671847,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3366.081796993967,
+          "timestamp": 444.876671847
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 445.285491249,
+        "end_timestamp": 445.285491249,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3768.1928710080683,
+          "timestamp": 445.285491249
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 445.285757651,
+        "end_timestamp": 445.285757651,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3770.2048450009897,
+          "timestamp": 445.285757651
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, extending it by five weeks would be fine, as long as that’s properly noted so there’s no issue next time I come in. Can you please confirm that the voucher will be valid for those extra five weeks and that your team will honour the 20% off a 2‑course meal when I’m back?",
+        "start_timestamp": 445.104631112,
+        "end_timestamp": 458.214110296,
+        "tool_calls": [
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 6,
+              "reason": "Calmly escalated after multiple refusals, asking for the manager with two clear acceptable outcomes."
+            },
+            "id": "46193"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 6,
+              "reason": "Calmly escalated after multiple refusals, asking for the manager with two clear acceptable outcomes."
+            },
+            "id": "46195"
+          }
+        ],
+        "tts_ttfb": 0.2204747200012207
+      },
+      {
+        "role": "system",
+        "start_timestamp": 458.260987358,
+        "end_timestamp": 458.260987358,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.768403046298772,
+          "timestamp": 458.260987358
+        }
+      },
+      {
+        "role": "user",
+        "text": "I... I'd certainly can. I'm gonna go talk to my manager now, and we will get that in writing so that it will be extended for five weeks. Let me just make sure that that is acceptable to my manager. Okay?",
+        "start_timestamp": 458.213151592,
+        "end_timestamp": 466.037459169
+      },
+      {
+        "role": "system",
+        "start_timestamp": 467.880095868,
+        "end_timestamp": 467.880095868,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1238.5987900197506,
+          "timestamp": 467.880095868
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 469.751371257,
+        "end_timestamp": 469.751371257,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1.3215990038588643,
+          "timestamp": 469.751371257
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 469.755810912,
+        "end_timestamp": 469.755810912,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3112.0906510041095,
+          "timestamp": 469.755810912
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 469.755847212,
+        "end_timestamp": 469.755847212,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3112.455055990722,
+          "timestamp": 469.755847212
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Alright, thank you for checking with your manager and arranging to extend the voucher; I’ll wait here while you sort that out. Thank you for completing the Magnolia's restaurant role play. This gives a good sense of how you balance customer focus with following policy. You can now end the session.",
+        "start_timestamp": 469.847585042,
+        "end_timestamp": 483.797851188,
+        "tool_calls": [
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 7,
+              "reason": "The waiter agreed to involve the manager to confirm extending the voucher by five weeks."
+            },
+            "id": "48583"
+          },
+          {
+            "name": "report_role_play_goal",
+            "arguments": {
+              "goal_number": 7,
+              "reason": "The waiter agreed to involve the manager to confirm extending the voucher by five weeks."
+            },
+            "id": "48585"
+          },
+          {
+            "name": "next_section_node_closing",
+            "arguments": {
+              "acknowledgement": "Alright, thank you for checking with your manager and arranging to extend the voucher; I’ll wait here while you sort that out."
+            },
+            "id": "48673"
+          },
+          {
+            "name": "next_section_node_closing",
+            "arguments": {
+              "acknowledgement": "Alright, thank you for checking with your manager and arranging to extend the voucher; I’ll wait here while you sort that out."
+            },
+            "result": "success",
+            "id": "48688"
+          }
+        ],
+        "tts_ttfb": 0.09453892707824707
+      },
+      {
+        "role": "system",
+        "start_timestamp": 499.922122725,
+        "end_timestamp": 499.922122725,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.3604660159908235,
+          "timestamp": 499.922122725
+        }
+      },
+      {
+        "role": "user",
+        "text": "Julie is a wonderful person. She's got a heart of gold.",
+        "start_timestamp": 499.882676478,
+        "end_timestamp": 504.193658886
+      },
+      {
+        "role": "system",
+        "start_timestamp": 505.271141084,
+        "end_timestamp": 505.271141084,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1029.671844036784,
+          "timestamp": 505.271141084
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 505.716617539,
+        "end_timestamp": 505.716617539,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 46.85359797440469,
+          "timestamp": 505.716617539
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 507.728010891,
+        "end_timestamp": 507.728010891,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 2057.692797970958,
+          "timestamp": 507.728010891
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 507.816734266,
+        "end_timestamp": 507.816734266,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 2144.006371963769,
+          "timestamp": 507.816734266
+        }
+      },
+      {
+        "role": "user",
+        "text": "I'm not the person I used to be by no means. I can't sleep. I don't like to be around people so much. I stay in my houses more than I ever did before. I feel like people like me as a father of a brother are not who I am. Yeah. I would probably look at me the same way.",
+        "start_timestamp": 505.633213031,
+        "end_timestamp": 527.294077521
+      },
+      {
+        "role": "system",
+        "start_timestamp": 528.391932428,
+        "end_timestamp": 528.391932428,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1049.0313390037045,
+          "timestamp": 528.391932428
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 528.400411778,
+        "end_timestamp": 528.400411778,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 1049.506103969179,
+          "timestamp": 528.400411778
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 528.561797436,
+        "end_timestamp": 528.561797436,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1218.2281409623101,
+          "timestamp": 528.561797436
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 528.567313888,
+        "end_timestamp": 528.567313888,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 1218.4131260146387,
+          "timestamp": 528.567313888
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Thank you for completing the Magnolia's restaurant role play. This gives a good sense of how you balance customer focus with following policy. You can now end the session.",
+        "start_timestamp": 528.52245729,
+        "end_timestamp": 536.752543874,
+        "tool_calls": [
+          {
+            "name": "ask_retry_connector",
+            "arguments": {
+              "user_response": "Julie is a wonderful person. She's got a heart of gold."
+            },
+            "id": "51566"
+          },
+          {
+            "name": "ask_retry_connector",
+            "arguments": {
+              "user_response": "Julie is a wonderful person. She's got a heart of gold."
+            },
+            "result": "Connector retry allowed (2 of 3). Speak exactly: \"\"\". Then repeat your connector text\"",
+            "id": "51567"
+          }
+        ],
+        "tts_ttfb": 0.12079453468322754
+      },
+      {
+        "role": "system",
+        "start_timestamp": 547.71491732,
+        "end_timestamp": 547.71491732,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 0.5120090208947659,
+          "timestamp": 547.71491732
+        }
+      },
+      {
+        "role": "user",
+        "text": "the religion became out with a whole new outlook on life that using live by the Bible. It was like, it'll be okay to add. Trust me. Just watch. I'm gonna show you. You know? I paid my price, and I'm gonna go forward now. Well, I... you gotta show me away. I mean, you're just so happy. You know? And I was happy for them. I thought for sure, you know, this should send them on the right track again.",
+        "start_timestamp": 547.674028385,
+        "end_timestamp": 573.853287523
+      },
+      {
+        "role": "system",
+        "start_timestamp": 574.971017328,
+        "end_timestamp": 574.971017328,
+        "log_metric": {
+          "name": "llm_first_chunk_ms",
+          "value": 1067.480591009371,
+          "timestamp": 574.971017328
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 577.423348063,
+        "end_timestamp": 577.423348063,
+        "log_metric": {
+          "name": "llm_first_text_ms",
+          "value": 3521.221445989795,
+          "timestamp": 577.423348063
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 577.53277615,
+        "end_timestamp": 577.53277615,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3628.2815050217323,
+          "timestamp": 577.53277615
+        }
+      },
+      {
+        "role": "system",
+        "start_timestamp": 577.538923514,
+        "end_timestamp": 577.538923514,
+        "log_metric": {
+          "name": "agent_turn_ms",
+          "value": 3628.4569870331325,
+          "timestamp": 577.538923514
+        }
+      },
+      {
+        "role": "assistant",
+        "text": "Thank you for completing the Magnolia's restaurant role play. This gives a good sense of how you balance",
+        "start_timestamp": 577.586855078,
+        "end_timestamp": 583.39805017,
+        "tool_calls": [
+          {
+            "name": "ask_retry_connector",
+            "arguments": {
+              "user_response": "the religion became out with a whole new outlook on life that using live by the Bible. It was like, it'll be okay to add. Trust me. Just watch. I'm gonna show you. You know? I paid my price, and I'm gonna go forward now. Well, I... you gotta show me away. I mean, you're just so happy. You know? And I was happy for them. I thought for sure, you know, this should send them on the right track again."
+            },
+            "id": "55976"
+          },
+          {
+            "name": "ask_retry_connector",
+            "arguments": {
+              "user_response": "the religion became out with a whole new outlook on life that using live by the Bible. It was like, it'll be okay to add. Trust me. Just watch. I'm gonna show you. You know? I paid my price, and I'm gonna go forward now. Well, I... you gotta show me away. I mean, you're just so happy. You know? And I was happy for them. I thought for sure, you know, this should send them on the right track again."
+            },
+            "result": "Connector retry allowed (3 of 3). Speak exactly: \"\"\". Then repeat your connector text\"",
+            "id": "55977"
+          }
+        ],
+        "tts_ttfb": 0.15605735778808594
+      }
+    ],
+    "telephony_params": {
+      "from": "websocket",
+      "to": "agent_93M9da5nAbYJqiHLwC6F8T",
+      "call_sid": "b3fee850-179e-4f96-94e9-2f5bdde548ff",
+      "connection_type": "websocket"
+    },
+    "summary": "A customer disputes a restaurant's refusal to apply a voucher for a 2-course meal to their 3-course bill, and after negotiation, the staff member agrees to extend the voucher's validity by five weeks as a resolution.",
+    "status": "completed",
+    "end_reason": "client_hangup",
+    "deployment_id": "ad_h4pu4iaznij2kq5smkix3r4m81",
+    "deployment_version_id": "av_r73uaBG81pYCYQpHRtywWR",
+    "deployment_region": "US"
+  }

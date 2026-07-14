@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.uv-cache/
+# Virtual environments
+.venv
+.env
+*.ipynb
+*.log
+*.xlsx
+scripts/
+docs/Architecture_creation_plan.md
+docs/Wrappers_and_Event_Flow.md
+
+# Langfuse prompt verification dump (local only)
+langfuse_prompts_dump.txt
+
+# Local dumps
+timeline.json
+logs/
+
+*.txt

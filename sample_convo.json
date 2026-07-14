@@ -1,0 +1,180 @@
+[
+    {
+      "connector_agent_id": "node_opening",
+      "value": "Hi, I am Brandy, a virtual recruiter supporting hiring for Teleperformance. Teleperformance is a global leader in customer experience and support services, working with major brands across industries like telecom, banking, e-commerce, and healthcare. In this short conversation, I will learn about your background and assess your fit for entry-level roles here. This will be a quick and interactive chat, and should take around ten to fifteen minutes."
+    },
+    {
+      "connector_agent_id": "node_intro_ice",
+      "value": "To start, I will ask a couple of simple questions so I can get to know you better before we move into the screening questions."
+    },
+    {
+      "ICE_1001_ice_breaking": "First, could you please tell me your name and how you would like me to address you?"
+    },
+    {
+      "user_turn": "Uh yeah… Shreshth."
+    },
+    {
+      "ICE_1001_ice_breaking": "Could you please tell me how you would like me to address you?"
+    },
+    {
+      "user_turn": "You can just call me Shreshth."
+    },
+    {
+      "ICE_1002_ice_breaking": "Great, and in one or two sentences, could you briefly introduce yourself and what you are doing currently, such as studying or working?"
+    },
+    {
+      "user_turn": "I recently graduated."
+    },
+    {
+      "ICE_1002_ice_breaking": "Could you briefly mention what you are currently doing or focusing on after your graduation?"
+    },
+    {
+      "user_turn": "Yes, I graduated in computer science and currently I am working at a data annotation company where I help build AI models."
+    },
+    {
+      "connector_agent_id": "node_intro_screen",
+      "value": "Next, I will ask you some questions to confirm basic eligibility and your preferences for role and location. These are straightforward checks and should not take long."
+    },
+    {
+      "KO_AGE_01_knock_out": "To begin, are you at least 18 years old?"
+    },
+    {
+      "user_turn": "Yes."
+    },
+    {
+      "KO_CITY_01_knock_out": "Which city are you currently living in?"
+    },
+    {
+      "user_turn": "Delhi."
+    },
+    {
+      "KO_RELOC_01_knock_out": "If required for the role, would you be willing to relocate to another city where Teleperformance has an office?"
+    },
+    {
+      "user_turn": "Depends on the city."
+    },
+    {
+      "KO_RELOC_01_knock_out": "Would you be open to relocating if required for the role?"
+    },
+    {
+      "user_turn": "Yes, I would be open to relocating."
+    },
+    {
+      "KO_SOURCE_01_knock_out": "How did you first hear about this opportunity with Teleperformance?"
+    },
+    {
+      "user_turn": "Online."
+    },
+    {
+      "KO_SOURCE_01_knock_out": "Could you specify the source, such as a job portal, social media, or referral?"
+    },
+    {
+      "user_turn": "It was through a job portal."
+    },
+    {
+      "KO_EXP_01_knock_out": "Do you have any prior work experience, such as in customer service, sales, or any other job? Please briefly describe it, or say that you are a fresher."
+    },
+    {
+      "user_turn": "Yes I worked before."
+    },
+    {
+      "KO_EXP_01_knock_out": "Could you briefly describe your work experience and what kind of work you did?"
+    },
+    {
+      "user_turn": "I worked in a data annotation company where I labeled and reviewed datasets and worked with teams."
+    },
+    {
+      "KO_ROLE_PREF_knock_out": "Which type of role are you most interested in: frontline sales, customer support for voice calls, or customer support through chat?"
+    },
+    {
+      "user_turn": "Maybe chat or voice."
+    },
+    {
+      "KO_ROLE_PREF_knock_out": "Which one do you prefer more between customer support for voice calls and customer support through chat?"
+    },
+    {
+      "user_turn": "Customer support through chat."
+    },
+    {
+      "connector_agent_id": "node_intro_behav",
+      "value": "Now I will ask you a couple of scenario-based questions about how you work in different situations. There are no right or wrong answers; please answer as honestly and clearly as you can."
+    },
+    {
+      "163_behavioural": "Your job involves doing some routine and repetitive work almost every day. How interested would you be in this type of work? What would you do to maintain concentration when completing dull or monotonous tasks?"
+    },
+    {
+      "user_turn": "I think it’s fine."
+    },
+    {
+      "163_behavioural": "What steps would you take to stay focused and maintain consistency when handling repetitive tasks daily?"
+    },
+    {
+      "user_turn": "I would try to stay focused."
+    },
+    {
+      "163_behavioural": "Can you give specific methods you would use, such as how you would structure your work or manage distractions?"
+    },
+    {
+      "user_turn": "Yes, I would break my work into smaller tasks, take short breaks, and double-check my work."
+    },
+    {
+      "481_behavioural": "You have noticed a costly mistake that affected an important customer and quickly realize that the mistake was the result of a decision you made, but no one else knows this. You can fix the mistake without anyone noticing but this would mean that another client might be impacted in the future. There would be no way that anyone else to identify you made the mistake. How would you handle this situation?"
+    },
+    {
+      "user_turn": "I would fix it quietly."
+    },
+    {
+      "481_behavioural": "How would you ensure accountability for the mistake and prevent similar issues from affecting future customers?"
+    },
+    {
+      "user_turn": "I would inform my manager about it."
+    },
+    {
+      "481_behavioural": "What steps would you take after informing your manager to ensure the issue does not happen again?"
+    },
+    {
+      "user_turn": "I would analyze the issue and improve the process."
+    },
+    {
+      "connector_agent_id": "node_intro_language",
+      "value": "Next, I will ask you a couple of open-ended questions to listen to how you speak in English. Please answer in complete sentences and as naturally as you can."
+    },
+    {
+      "4789_language": "Can you describe your goal in life?"
+    },
+    {
+      "user_turn": "To be successful."
+    },
+    {
+      "4789_language": "Could you explain what success means to you and what steps you plan to take to achieve it?"
+    },
+    {
+      "user_turn": "Success for me means building a stable career and improving my skills."
+    },
+    {
+      "4571_language": "Can you describe your favorite place to visit?"
+    },
+    {
+      "user_turn": "Mountains."
+    },
+    {
+      "4571_language": "Could you describe what you enjoy doing there and why it is your favorite place?"
+    },
+    {
+      "user_turn": "I enjoy the peaceful environment and going for small treks. It helps me relax."
+    },
+    {
+      "connector_agent_id": "node_intro_qa",
+      "value": "Before we close, I will give you a chance to ask any questions you may have about the role or the hiring process."
+    },
+    {
+      "QA_1001_q_and_a": "Do you have any questions for me about the role, Teleperformance, or the hiring process that I can help answer before we finish?"
+    },
+    {
+      "user_turn": "What are the work shifts like?"
+    },
+    {
+      "connector_agent_id": "node_closing",
+      "value": "Work shifts depend on the client and process. They may include day shifts, rotational shifts, late evening shifts, or night shifts, especially for international processes. Shift details are shared during the offer stage, and flexibility for rotational shifts is often required. Thank you for taking the time to speak today and for sharing your responses. The recruitment team will review your details along with other candidates and will contact you with next steps or updates. Wishing you all the best."
+    }
+]

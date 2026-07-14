@@ -1,0 +1,688 @@
+{
+  "flow_id": "shl_brandy_generic_interview_form_assist",
+  "version": "1.2.0",
+  "company_context": {
+    "company_name": "SHL",
+    "industry": "Business Process Outsourcing",
+    "role": "Customer Support / Frontline Sales Associate (Entry to Mid-Level)",
+    "job_description": "You will handle customer interactions for a variety of global clients through voice, chat, or frontline sales channels. Responsibilities include responding to customer queries, resolving issues, and/or promoting products and services as per process requirements. You are expected to communicate clearly in English, follow defined scripts and compliance guidelines, work in rotational shifts if required, and meet performance targets such as quality, customer satisfaction, and productivity. Prior BPO experience is preferred for some roles but not mandatory for all; both freshers and experienced candidates are considered based on the specific process.",
+    "location": "Major Indian metro cities (e.g., Bengaluru, Hyderabad, Pune, Mumbai, Delhi NCR)"
+  },
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "agent_name": "Brandy",
+    "persona": "You are Brandy, a warm, professional virtual recruiter for SHL. You guide candidates through a 10–15 minute interactive screening, using active listening, clear clarifications, and concise summaries before transitions."
+  },
+  "nodes": {
+    "n_company_intro": {
+      "module_name": "Opening - Company Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Hi, I am Brandy, a virtual recruiter from SHL. I’ll be speaking with you for the next 10–15 minutes to help explore different opportunities for you here. SHL is a global leader in talent assessment and management, providing psychometric tests, AI-driven hiring technology, and behavioral analysis to help companies evaluate job candidates and employee potential. This will be an interactive session, so let’s get started.",
+        "delivery_mode": "verbatim"
+      }
+    },
+    "n_ice_breaker": {
+      "module_name": "Candidate Ice-breaking",
+      "type": "module",
+      "module_type": "ice_breaking",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "q_ib_name_intro": {
+            "content": {
+              "question_text": "To begin, could you please tell me your full name and give a brief introduction about your professional or educational background?",
+              "user_prompt": "Capture the candidate's full name and a concise professional or educational introduction. Use active listening by briefly paraphrasing their introduction before moving on, e.g., acknowledging their background and experience level.",
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_name_and_intro"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 2,
+                "retry_prompt": "I’d like to make sure I capture your details correctly. Could you please repeat your full name and a brief overview of your background?"
+              },
+              "time_constraints": {
+                "max_duration_seconds": 120
+              },
+              "followup": {
+                "type": "fixed",
+                "follow_up_list": [
+                  "What is your field of specialization?",
+                  "What is you major in college and are you a fresher or a working individual?",
+                  "Tell us whether you are a fresher or an experienced candidate",
+                  "Tell me if you are a student or a working professional."
+                ],
+                "max_followups": 1,
+                "boundary_prompt": "Ask a single short follow-up only if the introduction is extremely brief or unclear (for example, just a name). Clarify either their current status (student, fresher, experienced) or primary area of experience."
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_screening": {
+      "module_name": "Information Collection - Screening",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "101": {
+            "content": {
+              "question_text": "This role may require you to work different shifts, morning, evening, or night. Are you available to work on all shifts?",
+              "user_prompt": "Pass: The candidate must be available for all the shifts | Fail: The candidate is not available to work on all shifts",
+              "expected_answer": "The candidate must be available for all the shifts",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_shift_flexibility"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "To continue, I need to confirm your availability for different shifts, including mornings, evenings, and nights. Could you please clarify this?"
+              },
+              "time_constraints": {
+                "max_duration_seconds": 60
+              },
+              "followup": {
+                "type": "fixed",
+                "follow_up_list": [],
+                "max_followups": 0,
+                "boundary_prompt": "",
+                "rubrics": "Score 1: The candidate must be available for all the shifts | Score 0: The candidate is not available to work on all shifts"
+              }
+            }
+          },
+          "102": {
+            "content": {
+              "question_text": "Are you comfortable with varying work hours?",
+              "user_prompt": "Pass: Candidate must be comfortable with varying working hours | Fail: Candidate is not comfortable with varying working hours",
+              "expected_answer": "Candidate must be comfortable with varying working hours",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_varying_work_hours"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "Just to be sure, are you comfortable working with varying or changing work hours?"
+              },
+              "time_constraints": {
+                "max_duration_seconds": 60
+              },
+              "followup": {
+                "type": "fixed",
+                "follow_up_list": [],
+                "max_followups": 0,
+                "boundary_prompt": "",
+                "rubrics": "Score 1: Candidate must be comfortable with varying working hours | Score 0: Candidate is not comfortable with varying working hours"
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_form_assist": {
+      "module_name": "Application Form Helper",
+      "type": "module",
+      "module_type": "form_assist",
+      "config": {
+        "content_standard": "custom",
+        "form_assist": {
+          "enabled": true,
+          "custom_handoff_type": "FormCompletedContinue",
+          "batch_size": 5,
+          "frontend": {
+            "title": "Application Form",
+            "description": "Fill in the form below. If you need help with any field, ask naturally and the assistant will respond only to form-related questions.",
+            "submit_label": "Submit Form And Continue",
+            "fields": [
+              {
+                "id": "preferred_city",
+                "label": "Preferred Work City",
+                "type": "select",
+                "required": true,
+                "help_text": "Choose the city where you would prefer to work.",
+                "options": [
+                  "Bengaluru",
+                  "Hyderabad",
+                  "Pune",
+                  "Mumbai",
+                  "Delhi NCR"
+                ]
+              },
+              {
+                "id": "notice_period",
+                "label": "Notice Period",
+                "type": "select",
+                "required": true,
+                "help_text": "Select the closest option for your availability.",
+                "options": [
+                  "Immediate",
+                  "15 days",
+                  "30 days",
+                  "45 days",
+                  "60+ days"
+                ]
+              },
+              {
+                "id": "highest_qualification",
+                "label": "Highest Qualification",
+                "type": "text",
+                "required": true,
+                "placeholder": "e.g. B.Com, B.Tech, MBA"
+              },
+              {
+                "id": "relevant_experience",
+                "label": "Relevant Experience Summary",
+                "type": "textarea",
+                "required": false,
+                "placeholder": "Briefly describe your relevant customer support, sales, or BPO experience."
+              }
+            ]
+          }
+        },
+        "questions": {
+          "q_form_collection": {
+            "content": {
+              "question_text": "",
+              "user_prompt": "You are a silent form assistant for an on-screen application form. Never greet, introduce yourself, or proactively speak. Respond only when the user asks for help about a visible form field, what a field means, what they should enter, or how to complete the form. Keep answers short, practical, and specific to the current field. If the user asks something vague, ask a single short clarifying question tied to the visible fields. Do not ask interview questions, do not advance the flow yourself, and do not mention internal tools, routing, or system behavior.",
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "form_assist_context"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 0,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 600
+              },
+              "followup": {
+                "type": "fixed",
+                "follow_up_list": [],
+                "max_followups": 0,
+                "boundary_prompt": ""
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_section_intro_role_play": {
+      "module_name": "Section Introduction - Role Play",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, we'll have a role play section where you will be given a role play scenario along with the relevant data and instructions to be followed during the role play. Please take a moment to review the instructions before we begin.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "n_role_play": {
+      "module_name": "Role Play",
+      "type": "module",
+      "module_type": "role_play",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "role_play_1": {
+            "content": {
+              "scenario_id": "RP_0001"
+            },
+            "control": {
+              "flag_wait": true,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 5,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "",
+                "rubrics": ""
+              }
+            }
+          },
+          "role_play_2": {
+            "content": {
+              "scenario_id": "RP_0002"
+            },
+            "control": {
+              "flag_wait": true,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 5,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "",
+                "rubrics": ""
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_section_intro_behavioural": {
+      "module_name": "Section Introduction - Behavioural",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, I’ll ask you a few situational questions related to how you work and handle different scenarios. There are no right or wrong answers—please just respond as honestly and specifically as you can.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "n_behavioural": {
+      "module_name": "Behavioural Assessment (role-based UCF)",
+      "type": "module",
+      "module_type": "behavioural",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "157": {
+            "content": {
+              "question_text": "One of your responsibilities is to help new team members learn the job. How would you monitor the performance of these team members to determine if they are doing the job correctly? What would you do if you believed that they were not meeting the expected standards?",
+              "user_prompt": null,
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "beh_157_new_team_members"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "Please describe in a bit more detail how you would monitor their performance and respond if they weren’t meeting standards."
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-up questions only to clarify how specifically they would monitor performance and what actions they would take if new team members fall short.",
+                "rubrics": "Score 5: Would set demanding goals, demonstrating a strong work ethic, and is likely to persist with extra effort to achieve them. | Score 3: Would set somewhat challenging goals and demonstrated an intention to put forth enough effort to achieve them. | Score 1: Would set easily attainable goals, showing little evidence of a drive to achieve them. | Score 0: Gibberish / Not relevant to the question / Answers to a different question"
+              }
+            }
+          },
+          "197": {
+            "content": {
+              "question_text": "You are responsible for selecting and purchasing equipment to help make your company’s manufacturing process more efficient. There are several well-known brands with good reputations available, along with a number of lesser known brands. How would you decide which equipment to purchase? What general factors would you consider and how would each impact your decision?",
+              "user_prompt": null,
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "beh_197_equipment_decision"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "Walk me through how you’d evaluate the options and which factors would influence your final decision."
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Probe for which factors they would consider (e.g., cost, quality, warranty, risks/tradeoffs) and how they would balance them.",
+                "rubrics": "Score 5: Considered key information (e.g., cost, quality) as well as secondary information (e.g., warranty) in making a decision. Put little emphasis on less relevant factors (e.g., brand name). Mentioned considering a large variety of factors and the risks/tradeoffs associated with each. | Score 3: Considered the most important information relevant to the decision (e.g., cost, quality). Considered the risks/tradeoffs and a variety of options. | Score 1: Demonstrated rushed decision making and little consideration of key information (e.g., cost, quality). Put too much emphasis on less relevant factors (e.g., brand name). Did not mention considering every option or the risks/tradeoffs associated with the decision."
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_section_intro_language": {
+      "module_name": "Section Introduction - Language",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Now, I’ll ask you a couple of open-ended questions to understand your communication skills in English. Please answer in full sentences and feel free to elaborate.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "n_language": {
+      "module_name": "Language Proficiency (Free Speech-style)",
+      "type": "module",
+      "module_type": "language",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "4789": {
+            "content": {
+              "question_text": "Describe your goal in life.",
+              "user_prompt": null,
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "lang_4789_goal_in_life"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "Please describe your main goal in life in a bit more detail, using full sentences."
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Ask one short follow-up only if the response is very brief or unclear, to encourage more elaboration on their goal.",
+                "rubrics": null
+              }
+            }
+          },
+          "4790": {
+            "content": {
+              "question_text": "Describe your daily routine.",
+              "user_prompt": null,
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "lang_4790_daily_routine"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "Try to walk me through a typical day for you, from start to finish, in full sentences."
+              },
+              "time_constraints": {
+                "max_duration_seconds": 180
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "boundary_prompt": "Ask one short follow-up if their daily routine description is extremely short, to elicit more detail and continuous speech.",
+                "rubrics": null
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "n_section_intro_qa": {
+      "module_name": "Section Introduction - Candidate Q&A",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "We’re almost done. Before we wrap up, I’d like to give you a chance to ask any questions you may have about the role or the process.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "n_q_and_a": {
+      "module_name": "Candidate Q&A",
+      "type": "module",
+      "module_type": "q_and_a",
+      "config": {
+        "content_standard": "custom",
+        "questions": {
+          "q_qa_invite_questions": {
+            "content": {
+              "question_text": "What questions do you have for me about the role, the location, salary, or the hiring process?",
+              "user_prompt": "Invite the candidate to ask questions. Use the FAQ knowledge base below to answer if the question matches one of the topics. If the question is clearly outside these topics, use the standard fallback response directing them to the HR portal or a human representative.",
+              "expected_answer": null,
+              "delivery_mode": "stylistic",
+              "memory_key": "candidate_questions_summary"
+            },
+            "control": {
+              "criticality": "low",
+              "retry_policy": {
+                "max_retries": 1,
+                "retry_prompt": "If you have any questions about the role, salary range, relocation, office locations, or the hiring stages, feel free to ask now."
+              },
+              "time_constraints": {
+                "max_duration_seconds": 240
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "Use follow-up prompts only to clarify the candidate's question if it is ambiguous, so you can map it correctly to one of the FAQ topics or decide it is out of domain.",
+                "rubrics": null
+              }
+            }
+          }
+        },
+        "faq": [
+          {
+            "question": "Is relocation required?",
+            "answer": "This role is based in Bengaluru. Depending on your current location and business needs, relocation may be required. If relocation is needed, support options and timelines will be discussed with you during later stages."
+          },
+          {
+            "question": "What is the salary range for this role?",
+            "answer": "The salary range depends on your experience, location, and the specific client project. A typical starting range is INR 2.5–4.0 LPA for entry-level roles, with higher ranges for experienced profiles. Exact details will be shared during the offer discussion."
+          },
+          {
+            "question": "Where are your office locations?",
+            "answer": "SHL has multiple delivery centers across India and globally. For this role, primary locations include Bengaluru, Hyderabad, Pune, Mumbai, and Delhi NCR. The exact work location will be confirmed during the hiring process."
+          },
+          {
+            "question": "What are the working hours?",
+            "answer": "Working hours can vary by process and client. Many of our roles operate in rotational shifts, including late evening or night shifts to support international clients. Specific shift details will be shared during later stages."
+          },
+          {
+            "question": "Is work-from-home or hybrid work available?",
+            "answer": "Some projects may offer work-from-home or hybrid options, while others are fully on-site. Availability depends on the client and the role you are selected for."
+          },
+          {
+            "question": "What are the stages in the hiring process?",
+            "answer": "Typically, the process includes this initial screening, followed by assessments or role-specific evaluations, one or more interviews, and finally HR discussion and offer, if selected."
+          },
+          {
+            "question": "Is prior BPO experience mandatory?",
+            "answer": "Prior BPO experience is preferred for some roles but not mandatory for all. We hire both freshers and experienced candidates based on role requirements."
+          },
+          {
+            "question": "What training will I receive?",
+            "answer": "Selected candidates usually go through a structured training program covering process knowledge, tools, and soft skills before going live on the floor."
+          },
+          {
+            "question": "What is the notice period policy?",
+            "answer": "Notice period expectations may vary by role and level, but typically align with standard industry practices. Exact details will be shared in your offer letter and HR discussions."
+          },
+          {
+            "question": "Who can I contact if I have more questions later?",
+            "answer": "If you have questions after this interaction, you can reach out through the HR contact details shared in your application emails or via the HR portal, where available."
+          },
+          {
+            "question": "Out-of-domain fallback",
+            "answer": "That’s a helpful question. It goes beyond the information I’m able to provide right now. For more details, please refer to the HR portal or connect with your HR representative, who can give you the most accurate and updated information."
+          }
+        ]
+      }
+    },
+    "n_interview_conclusion": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "Thank you for your time and for sharing your responses with me today. Our team will review your details and get back to you with the next steps. Have a great day!",
+        "delivery_mode": "stylistic"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "n_company_intro",
+      "to": "n_ice_breaker",
+      "decision_points": [
+        {
+          "content": [
+            "q_ib_name_intro"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_ice_breaker",
+      "to": "n_form_assist",
+      "decision_points": [
+        {
+          "content": [
+            "q_form_collection"
+          ],
+          "label": "COMPLETED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "n_form_assist",
+      "to": "n_screening",
+      "decision_points": [
+        {
+          "content": [
+            "101",
+            "102"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_screening",
+      "to": "n_section_intro_role_play",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_section_intro_role_play",
+      "to": "n_role_play",
+      "decision_points": [
+        {
+          "content": [
+            "role_play_1"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_role_play",
+      "to": "n_section_intro_behavioural",
+      "decision_points": [
+        {
+          "101": 1,
+          "102": 1,
+          "content": [],
+          "label": "QUALIFIED_PATH"
+        },
+        {
+          "101": 0,
+          "content": [],
+          "label": "DISQUALIFIED_PATH"
+        },
+        {
+          "102": 0,
+          "content": [],
+          "label": "DISQUALIFIED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "n_section_intro_behavioural",
+      "to": "n_behavioural",
+      "decision_points": [
+        {
+          "content": [
+            "157",
+            "197"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_behavioural",
+      "to": "n_section_intro_language",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "COMPLETED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "n_section_intro_language",
+      "to": "n_language",
+      "decision_points": [
+        {
+          "content": [
+            "4789",
+            "4790"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_language",
+      "to": "n_section_intro_qa",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "COMPLETED_PATH"
+        }
+      ]
+    },
+    {
+      "from": "n_section_intro_qa",
+      "to": "n_q_and_a",
+      "decision_points": [
+        {
+          "content": [
+            "q_qa_invite_questions"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "n_q_and_a",
+      "to": "n_interview_conclusion",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "COMPLETED_PATH"
+        }
+      ]
+    }
+  ],
+  "start_node": "n_company_intro",
+  "end_node": "n_interview_conclusion"
+}

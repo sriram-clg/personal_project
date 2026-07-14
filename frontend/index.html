@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartesia Chat UI</title>
+    <link rel="stylesheet" href="chat.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Cartesia Agent Chat</h1>
+        <p class="lead">
+          Start a chat to interact with the same multi-agent workflow that the Cartesia CLI
+          drives.
+        </p>
+      </header>
+
+      <section class="control-panel">
+        <div class="controls">
+          <button id="startBtn" class="primary">Start chat</button>
+          <button id="endBtn" class="secondary hidden" type="button">End chat</button>
+        </div>
+        <span id="status" class="status">Click “Start chat” to boot the flow.</span>
+      </section>
+
+      <section id="chatWindow" class="chat-window hidden">
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+        <form id="messageForm" class="message-form">
+          <input
+            id="userInput"
+            type="text"
+            name="userInput"
+            autocomplete="off"
+            placeholder="Ask the agents anything…"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="chat.js"></script>
+  </body>
+</html>

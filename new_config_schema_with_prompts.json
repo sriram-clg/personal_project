@@ -1,0 +1,188 @@
+{
+  "flow_id": "flow_teleperformance_bpo_screen_001",
+  "version": "1.0.0",
+ 
+  "relevant_prompts": {
+    "_comment": "Agent-level prompts — loaded once at agent build time, shared across all nodes and questions. Services initialise these before the flow begins.",
+    "guard_classify": {
+      "langfuse_name": "Guardrails_classifier_prompt",
+      "label": "production",
+      "version_id": null,
+      "description": "Input guard classifier — decides if user input is normal / off-topic / injection."
+    },
+    "acknowledgement_instructions": {
+      "langfuse_name": "Acknowledgement_Instructions",
+      "label": "production",
+      "version_id": null,
+      "description": "Shared snippet compiled into every module system prompt via {{acknowledgement_instructions}}."
+    },
+    "question_delivery": {
+      "langfuse_name": "Pre_Knock_Out_Intro_Agent",
+      "label": "production",
+      "version_id": null,
+      "description": "LiteLLM prompt for question delivery / intro paraphrase before a question is spoken."
+    },
+    "connector_prompt": {
+      "langfuse_name": "Connector_Prompt",
+      "label": "production",
+      "version_id": null,
+      "description": "Standalone AutoHandoffConnectorAgent system prompt."
+    },
+    "conversation_level": {
+      "_comment": "Reserved for future prompts scoped to a specific conversation turn or dynamic runtime context. Empty for now."
+    }
+  },
+ 
+  "company_context": {
+    "company_name": "Teleperformance",
+    "industry": "Business Process Outsourcing (BPO)",
+    "role": "Entry-level Customer Support and Sales",
+    "job_description": "High-volume hiring for entry-level, customer-facing roles handling frontline sales, customer support (voice), and customer support (chat).",
+    "location": "India - multi-city hubs"
+  },
+ 
+  "agent_capabilities": {
+    "languages": ["en-US"],
+    "agent_name": "Brandy",
+    "persona": "You are {agent_name}, a warm but professional virtual recruiter representing SHL and Teleperformance..."
+  },
+ 
+  "questions": {
+    "BEHAV_01": {
+      "question_text": "Tell me about a time you had to persuade someone who was initially resistant to your idea. What approach did you take?",
+      "memory_key": "behav_persuasion",
+      "metadata": { "max_retries": 2, "thinking_time": 15, "live_scoring": true },
+      "rubrics": { "1": "Failed", "3": "Standard", "5": "Excellent" },
+      "followup": { "type": "fixed", "follow_up_list": ["What specific steps did you take to overcome their resistance?"], "max_followups": 2 },
+      "flag_wait": true,
+      "relevant_prompts": {
+        "_comment": "Question-level prompts — resolved per question delivery turn. Override agent-level where applicable."
+      }
+    },
+    "BEHAV_02": {
+      "question_text": "Describe a situation where you had to handle a difficult customer complaint. How did you resolve it?",
+      "memory_key": "behav_customer_handling",
+      "metadata": { "max_retries": 2, "thinking_time": 15, "live_scoring": true },
+      "rubrics": { "1": "Failed", "3": "Standard", "5": "Excellent" },
+      "followup": { "type": "generative", "max_followups": 1 },
+      "flag_wait": true, 
+      "relevant_prompts": {
+        "_comment": "Question-level prompts — resolved per question delivery turn. Override agent-level where applicable."
+      }
+    },
+    "LANG_01": {
+      "question_text": "Describe your favourite place and explain why it is special to you.",
+      "memory_key": "lang_favourite_place",
+      "metadata": { "max_retries": 2, "live_scoring": true },
+      "rubrics": null,
+      "followup": { "type": "fixed", "follow_up_list": ["What makes it different from other places you have visited?"], "max_followups": 1 },
+      "flag_wait": false,
+      "relevant_prompts": {
+        "_comment": "Question-level prompts — resolved per question delivery turn. Override agent-level where applicable."
+      }
+    },
+    "LANG_02": {
+      "question_text": "Tell me about a recent news story or topic that caught your attention. What were your thoughts on it?",
+      "memory_key": "lang_current_affairs",
+      "metadata": { "max_retries": 2, "live_scoring": true },
+      "rubrics": null,
+      "followup": { "type": "fixed", "follow_up_list": ["Can you expand on why that particular aspect stood out to you?"], "max_followups": 1 },
+      "flag_wait": false,
+      "relevant_prompts": {
+        "_comment": "Question-level prompts — resolved per question delivery turn. Override agent-level where applicable."
+      }
+    }
+  },
+ 
+  "nodes": {
+    "node_start": {
+      "module_name": "Opening",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Hello, I am Brandy, your virtual recruiter for this assessment. I will guide you through a short interview with a few behavioural and language questions. Please answer as clearly and naturally as you can, and we will begin with the first section now.",
+        "delivery_mode": "stylistic"
+      },
+      "relevant_prompts": {
+        "_comment": "Connector-level prompts — loaded for this standalone opening node.",
+        "system_prompt": {
+          "langfuse_name": "Connector_Prompt",
+          "label": "production",
+          "version_id": null,
+          "description": "Standalone AutoHandoffConnectorAgent system prompt for the opening node."
+        }
+      }
+    },
+    "node_behav_sales": {
+      "module_name": "Behavioural Sales",
+      "type": "module",
+      "module_type": "behavioural",
+      "content": ["BEHAV_01", "BEHAV_02"],
+      "guardrails": [],
+      "relevant_prompts": {
+        "_comment": "Module-level prompts — loaded once per node when the flow agent is built for this node.",
+        "system_prompt": {
+          "langfuse_name": "SIOD_prompt",
+          "label": "production",
+          "version_id": null,
+          "description": "Main LlmAgent system prompt for the Behavioural (SIOD) module."
+        },
+        "tool_followup_retry_usage": {
+          "langfuse_name": "Tools/Followup_Retry_Tool_Usage",
+          "label": "production",
+          "version_id": null,
+          "description": "Static snippet injected into the system prompt via {{tool_usage}} to guide tool call behaviour."
+        }
+      }
+    },
+    "node_language": {
+      "module_name": "Language",
+      "type": "module",
+      "module_type": "language",
+      "content": ["LANG_01", "LANG_02"],
+      "guardrails": [],
+      "relevant_prompts": {
+        "_comment": "Module-level prompts — loaded once per node when the flow agent is built for this node.",
+        "system_prompt": {
+          "langfuse_name": "FS_prompt",
+          "label": "production",
+          "version_id": null,
+          "description": "Main LlmAgent system prompt for the Language / Fluency Screener module."
+        },
+        "tool_followup_retry_usage": {
+          "langfuse_name": "Tools/Followup_Retry_Tool_Usage",
+          "label": "production",
+          "version_id": null,
+          "description": "Static snippet injected into the system prompt via {{tool_usage}} to guide tool call behaviour."
+        }
+      }
+    },
+    "node_closing": {
+      "module_name": "Closing",
+      "type": "connector",
+      "module_type": "closing",
+      "delivery": {
+        "content": "Thank you for taking the time to complete this interview. We have now finished all sections of the assessment. Our team will review your responses and reach out with the next steps.",
+        "delivery_mode": "stylistic"
+      },
+      "relevant_prompts": {
+        "_comment": "Connector-level prompts — loaded for this standalone closing node.",
+        "system_prompt": {
+          "langfuse_name": "Connector_Prompt",
+          "label": "production",
+          "version_id": null,
+          "description": "Standalone AutoHandoffConnectorAgent system prompt for the closing node."
+        }
+      }
+    }
+  },
+ 
+  "edges": [
+    { "from": "node_start", "to": "node_behav_sales", "decision_points": [{ "label": "DEFAULT" }] },
+    { "from": "node_behav_sales", "to": "node_language", "decision_points": [{ "label": "DEFAULT" }] },
+    { "from": "node_language", "to": "node_closing", "decision_points": [{ "label": "DEFAULT" }] }
+  ],
+ 
+  "start_node": "node_start",
+  "end_node": "node_closing"
+}

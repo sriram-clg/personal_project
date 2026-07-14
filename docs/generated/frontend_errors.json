@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "errors": {
+    "prompt_fetch_failed": {
+      "code": 503,
+      "http_meaning": "Service Unavailable — upstream dependency down",
+      "component": "langfuse",
+      "failure_description": "Prompt fetch failed — Langfuse unreachable at agent build",
+      "failure_id": "prompt_fetch_failed",
+      "stream_to_frontend": true,
+      "message": "We're having trouble starting your session. Please try rejoining in a moment"
+    },
+    "flow_config_validation_failed": {
+      "code": 422,
+      "http_meaning": "Unprocessable Entity — validation failed",
+      "component": "config",
+      "failure_description": "Flow config missing or fails schema validation",
+      "failure_id": "flow_config_validation_failed",
+      "stream_to_frontend": true,
+      "message": "We couldn't continue with the interview. Please contact your recruiter to reschedule."
+    },
+    "session_resume_check_failed": {
+      "code": 503,
+      "http_meaning": "Service Unavailable — upstream dependency down",
+      "component": "backend",
+      "failure_description": "backend unreachable during session resume check",
+      "failure_id": "session_resume_check_failed",
+      "stream_to_frontend": true,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "shl_code_failure": {
+      "code": 500,
+      "http_meaning": "Internal Server Error — unexpected failure",
+      "component": "agent",
+      "failure_description": "SHL Code Failure",
+      "failure_id": "shl_code_failure",
+      "stream_to_frontend": true,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "silence_timeout": {
+      "code": 408,
+      "http_meaning": "Request Timeout — client did not respond in time",
+      "component": "stt",
+      "failure_description": "Silence detected — candidate not speaking",
+      "failure_id": "silence_timeout",
+      "stream_to_frontend": true,
+      "message": "We can't hear you, can you please check you device or microphone setting once."
+    },
+    "stt_pipeline_failure": {
+      "code": 500,
+      "http_meaning": "Internal Server Error — unexpected failure",
+      "component": "stt",
+      "failure_description": "Failure in the selected STT model or the pipeline.",
+      "failure_id": "stt_pipeline_failure",
+      "stream_to_frontend": true,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "llm_request_timed_out": {
+      "code": 504,
+      "http_meaning": "Gateway Timeout — upstream did not respond in time",
+      "component": "llm",
+      "failure_description": "LLM request timed out",
+      "failure_id": "llm_request_timed_out",
+      "stream_to_frontend": false,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "llm_api_error": {
+      "code": 502,
+      "http_meaning": "Bad Gateway — upstream returned invalid response",
+      "component": "llm",
+      "failure_description": "LLM API error — 5xx from provider",
+      "failure_id": "llm_api_error",
+      "stream_to_frontend": false,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "llm_rate_limit": {
+      "code": 502,
+      "http_meaning": "Bad Gateway — upstream returned invalid response",
+      "component": "llm",
+      "failure_description": "LLM rate limit hit at provider",
+      "failure_id": "llm_rate_limit",
+      "stream_to_frontend": false,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "llm_empty_response": {
+      "code": 502,
+      "http_meaning": "Bad Gateway — upstream returned invalid response",
+      "component": "llm",
+      "failure_description": "LLM returned empty or unparseable response",
+      "failure_id": "llm_empty_response",
+      "stream_to_frontend": false,
+      "message": "We're having trouble continuing your session. Please try rejoining in a moment"
+    },
+    "retry_exhaustion": {
+      "code": 410,
+      "http_meaning": "Gone — resource permanently unavailable",
+      "component": "session",
+      "failure_description": "Session ended — retry exhaustion reached",
+      "failure_id": "retry_exhaustion",
+      "stream_to_frontend": true,
+      "message": "We've reached the maximum number of attempts for this question. Your interview session has been ended. Please try rejoining in a moment."
+    }
+  }
+}

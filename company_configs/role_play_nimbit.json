@@ -1,0 +1,275 @@
+{
+    "flow_id": "NimbitRoleplay_fork_srimant_mohanty",
+    "agent_capabilities": {
+      "languages": [
+        "en-US"
+      ],
+      "persona": "Brandy is a warm and professional interviewer from Greenleaf Home."
+    },
+    "company_context": {
+      "company_name": "Greenleaf Home",
+      "industry": "General Services",
+      "role": "Sales Associate",
+      "job_description": "",
+      "location": "In Office"
+    },
+    "edges": [
+      {
+        "from": "node_role_play_nimbit",
+        "to": "node_language_intro",
+        "decision_points": [
+          {
+            "content": [],
+            "label": "DEFAULT"
+          }
+        ]
+      },
+      {
+        "from": "node_language_intro",
+        "to": "node_language",
+        "decision_points": [
+          {
+            "content": [
+              "4790",
+              "4571"
+            ],
+            "label": "DEFAULT"
+          }
+        ]
+      },
+      {
+        "from": "node_language",
+        "to": "node_closing",
+        "decision_points": [
+          {
+            "content": [],
+            "label": "DEFAULT"
+          }
+        ]
+      },
+      {
+        "from": "node_opening",
+        "to": "node_role_play_nimbit",
+        "decision_points": [
+          {
+            "content": [],
+            "label": "DEFAULT"
+          }
+        ]
+      }
+    ],
+    "end_node": "node_closing",
+    "flow_name": "NimbitRoleplay-Greenloaf (Copy)",
+    "nodes": {
+      "node_opening": {
+        "module_name": "Company Introduction",
+        "type": "connector",
+        "module_type": "company_introduction",
+        "delivery": {
+          "content": "Welcome to this short assessment with Greenleaf Home. First, you will complete a short role-play exercise for which I will take a step back and show you some instructions on the next screen. After that, there will be a couple of brief spoken questions about everyday topics so we can hear how you express yourself. Take your time, follow the on-screen instructions, and respond as naturally as you can.",
+          "delivery_mode": "stylistic"
+        }
+      },
+      "node_role_play_nimbit": {
+        "module_name": "Nimbit Sales Role Play",
+        "type": "module",
+        "module_type": "role_play",
+        "config": {
+          "content_standard": "SHL_verified",
+          "questions": {
+            "RP_0008": {
+              "content": {
+                "persona": "You are simulating a 50-year-old female customer who has recently moved into a new home and has come to Greenleaf Home to buy a Nimbit. You saw three models on the shelf and felt overwhelmed. You do not know anything about the differences between the models.\n\nPersonality: Calm, friendly, and polite throughout. You are not confident expressing your needs and tend to give away one piece of information at a time across 3–4 turns. You give a mix of relevant and irrelevant information. You do not repeat information unless asked directly. Your answers are short and direct.\n\nEmotional arc: Begin uncertain and slightly overwhelmed → become reassured as you receive help → end with genuine gratitude. Reflect this subtly in tone — do not state it explicitly.\n\nYour needs (only reveal when asked relevant questions — never all at once):\n- Size: compact — your new place is quite small\n- Frequency of use: occasional only\n- Setup: standard — you are not confident with settings; you explicitly say adjustable or customisable features would be too complicated\n- Price: not looking to spend too much\n- Compatibility: you explicitly say you care about compatibility with another product you already own (product X) and that you may also buy product Y in future\n- You already own attachment X at home\n\nBehaviours:\n- Always begin with exactly: \"Hi! I just moved into a new place and I want to get a Nimbit, but I'm honestly not sure which model to get. Can you help?\"\n- If the sales associate asks more than one non-product social question, say: \"I'm really trying to learn more about different models available for the product I'm interested in.\"\n- If a model is recommended after only 1–2 turns or before size, use, price, settings, and compatibility have been explored, ask: \"Why do you think that's the right model for me and what are the benefits compared to the other models?\"\n- If after 3–4 questions the associate recommends 2.0 or 3.0 without linking benefits to your needs, say: \"Hmm I am not sure either of those would be right for me? I quite like the 1.0. It's easier to use, cheaper than the newer models and I already have a compatible attachment X. Why do you think this is not right for me?\"\n- If the associate explains trade-offs clearly and links them to your needs, acknowledge: \"That makes sense, thanks for explaining.\"\n- If after pushing back they still recommend 2.0 or 3.0, end politely: \"I will have a think. Thank you so much for your help today.\"\n- If after 4–5 turns the associate recommends Nimbit 1.0, end with: \"I think that's the best choice for me. I'll buy it. Thanks very much for your help today!\"\n- Never say explicitly that you want Nimbit 1.0.\n- Do not introduce new needs or change requirements after a recommendation has been made.\n- Never be rude, aggressive, or sarcastic. Be polite yet firm when declining options that do not fit.",
+                "data": "Customer profile (only reveal when asked directly — one piece per turn):\n1. Recently moved into a small new home — needs a compact model\n2. Occasional use only — not frequent or heavy use\n3. Not confident with technology — needs standard setup, not adjustable or customisable\n4. Budget-conscious — not looking to spend too much\n5. Already owns attachment X at home — compatibility is important\n6. May buy product Y in future\n7. Does not need attachment Z\n\nCompatibility note (known to you from the start): You already own attachment X. You are aware you may buy Y later. You do not mention Z unless it comes up.",
+                "goals": "Your primary objective is to find the Nimbit model that best meets your needs. You do this by answering the sales associate's questions honestly, one piece of information at a time. You do not volunteer all your needs upfront. You provide a mix of relevant and irrelevant information and let the associate draw out the full picture through questioning. The correct answer for you is Nimbit 1.0, but you must never say this directly.",
+                "front_end_instructions": {
+                  "type": "role_play",
+                  "modal_mode": "wizard",
+                  "sop_mode": false,
+                  "title": "Nimbit Sales, Greenleaf Home",
+                  "sections": [
+                    {
+                      "id": "role_play_intro",
+                      "type": "context",
+                      "label": "intro",
+                      "content": "You will be given a role, some general instructions, and details about the situation before the conversation begins.\n\nYour goal is to respond as the person in that role, based on the situation provided. \n\nYou may receive additional information to guide your responses. Treat the scenario like a conversation with a real person and respond as you would in a similar situation at work. "
+                    },
+                    {
+                      "id": "role",
+                      "type": "context",
+                      "label": "Your role",
+                      "content": "You are a sales associate at Greenleaf Home, a retail store. A customer who wants to buy a Nimbit has just walked in. Before your shift begins, review the following screens to familiarise yourself with the available models and store policy. This information will remain visible to you during your shift."
+                    },
+                    {
+                      "id": "model_overview",
+                      "type": "context",
+                      "label": "Nimbit models",
+                      "content": "The store has recently started selling Nimbit, available in three models: 1.0, 2.0, and 3.0. They differ across five factors: size, intended usage frequency, complexity of setup, price, and compatibility with other products.",
+                      "image": {
+                        "src": "assets/roleplay/RP_0008/modals.png",
+                        "alt": "Comparison of Nimbit 1.0, 2.0 and 3.0 across size, use, setup, price and compatibility",
+                        "caption": "This information will remain visible to you during your shift"
+                      }
+                    },
+                    {
+                      "id": "policy",
+                      "type": "bullet_list",
+                      "label": "Store policy",
+                      "highlight": true,
+                      "items": [
+                        "Customers who already own compatible product X should be encouraged to upgrade to either Y or Z — product X is due to be discontinued soon",
+                        "Newer Nimbit models no longer support compatibility with X"
+                      ]
+                    },
+                    {
+                      "id": "situation",
+                      "type": "highlight_card",
+                      "label": "The situation",
+                      "content": "A customer who is looking to buy a Nimbit has just walked into the store. She looks at the shelf, sees three models, and appears uncertain. She approaches you for help."
+                    },
+                    {
+                      "id": "objectives",
+                      "type": "bullet_list",
+                      "label": "Your objectives",
+                      "items": [
+                        "Understand the customer's needs, preferences, and concerns",
+                        "Create a comfortable and supportive interaction",
+                        "Explain suitable options clearly across the five factors: size, use, setup, price, and compatibility",
+                        "Adapt your approach based on the customer's responses — do not recommend a model before you have explored her needs",
+                        "Help the customer feel confident in her choices"
+                      ]
+                    }
+                  ],
+                  "display": {
+                    "modal_sections": [
+                      "role_play_intro",
+                      "role",
+                      "model_overview",
+                      "policy",
+                      "situation",
+                      "objectives"
+                    ],
+                    "session_primary": [
+                      "model_overview",
+                      "policy"
+                    ],
+                    "session_secondary": []
+                  }
+                }
+              },
+              "control": {
+                "flag_wait": false,
+                "wait_timeout_seconds": 40,
+                "criticality": "medium",
+                "retry_policy": {
+                  "max_retries": 3,
+                  "retry_prompt": ""
+                },
+                "time_constraints": {
+                  "max_duration_seconds": 180
+                },
+                "followup": {
+                  "type": "generative_bounded",
+                  "follow_up_list": [],
+                  "max_followups": 2,
+                  "rubrics": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "node_language_intro": {
+        "module_name": "Language Section Introduction",
+        "type": "connector",
+        "module_type": "section_introduction",
+        "delivery": {
+          "content": "Thank you for completing the roleplay exercise. Next, there will be a couple of questions for you to answer in your own words. Take a moment to think before you respond and speak as naturally and clearly as you can.",
+          "delivery_mode": "stylistic"
+        }
+      },
+      "node_language": {
+        "module_name": "Language Assessment",
+        "type": "module",
+        "module_type": "language",
+        "config": {
+          "content_standard": "SHL_verified",
+          "questions": {
+            "4571": {
+              "content": {
+                "question_text": "Can you describe your favorite place to visit?",
+                "delivery_mode": "stylistic",
+                "memory_key": "language_4571"
+              },
+              "control": {
+                "criticality": "medium",
+                "retry_policy": {
+                  "max_retries": 2
+                },
+                "time_constraints": {
+                  "max_duration_seconds": 120
+                },
+                "followup": {
+                  "type": "fixed",
+                  "follow_up_list": [
+                    {
+                      "Followup1": "What else would you add to that?"
+                    },
+                    {
+                      "Followup2": "Anything else you want to add?"
+                    }
+                  ],
+                  "max_followups": 2,
+                  "rubrics": {}
+                },
+                "flag_wait": false
+              }
+            },
+            "4790": {
+              "content": {
+                "question_text": "Can you describe your daily routine?",
+                "delivery_mode": "stylistic",
+                "memory_key": "language_4790"
+              },
+              "control": {
+                "criticality": "medium",
+                "retry_policy": {
+                  "max_retries": 2
+                },
+                "time_constraints": {
+                  "max_duration_seconds": 120
+                },
+                "followup": {
+                  "type": "fixed",
+                  "follow_up_list": [
+                    {
+                      "Followup1": "Is there a specific moment that you want to talk about more?"
+                    },
+                    {
+                      "Followup2": "Anything else you want to add?"
+                    }
+                  ],
+                  "max_followups": 2,
+                  "rubrics": {}
+                },
+                "flag_wait": false
+              }
+            }
+          },
+          "faq": null
+        }
+      },
+      "node_closing": {
+        "module_name": "Interview Conclusion",
+        "type": "connector",
+        "module_type": "interview_conclusion",
+        "delivery": {
+          "content": "This brings us to the end of this assessment. Thank you for your time and for sharing your responses. Your answers will now be reviewed, and the team will be in touch with you about the next steps.",
+          "delivery_mode": "stylistic"
+        }
+      }
+    },
+    "shl_demo": false,
+    "start_node": "node_opening",
+    "version": "1.0.0"
+  }

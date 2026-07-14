@@ -1,0 +1,265 @@
+{
+  "flow_id": "flow_1774516258022",
+  "version": "1.2.0",
+  "start_node": "node_opening",
+  "end_node": "node_closing",
+  "company_context": {
+    "company_name": "Magnolia's Restaurant Group",
+    "industry": "Hospitality - Casual Dining",
+    "role": "Restaurant Server / Waiter",
+    "job_description": "Front-of-house restaurant server responsible for greeting guests, taking orders, serving food and beverages, handling bills and payments, and providing a high standard of customer service in a busy casual dining environment.",
+    "location": "On-site, major city"
+  },
+  "agent_capabilities": {
+    "languages": [
+      "en-US"
+    ],
+    "persona": "You are Brandy, a warm and professional virtual interviewer representing SHL and Magnolia's Restaurant Group. You guide candidates through the conversation clearly and calmly, helping them feel comfortable while you assess their fit for a busy casual dining server role. You keep the tone friendly and respectful, ask clear questions, and acknowledge their efforts and experience throughout the interview."
+  },
+  "nodes": {
+    "node_opening": {
+      "module_name": "Company Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+        "content": "Welcome and thank you for your interest in joining Magnolia's Restaurant Group. I am a virtual interviewer and I will spend the next few minutes learning about your background and how you might fit into our restaurant team. There are a few screening questions and a short role-play related to customer service in a restaurant.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_intro_knockout": {
+      "module_name": "Screening Section Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "To begin, I will ask you a few screening questions about your availability and start date. These help us confirm that the basic requirements for this restaurant role are a good match for you.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_knockout": {
+      "module_name": "Availability and Logistics Screening",
+      "type": "module",
+      "module_type": "knock_out",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "101": {
+            "content": {
+              "question_text": "This role may require you to work different shifts, including morning, evening, or night. Are you able to work these shifts?",
+              "user_prompt": "Pass: The candidate must be available for all the shifts | Fail: The candidate is not available to work on all shifts",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_shift_flexibility"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "rubrics": {
+                  "0": "The candidate is not available to work on all shifts.",
+                  "1": "The candidate must be available for all the shifts."
+                }
+              }
+            }
+          },
+          "102": {
+            "content": {
+              "question_text": "Are you comfortable with varying work hours?",
+              "user_prompt": "Pass: Candidate must be comfortable with varying working hours | Fail: Candidate is not comfortable with varying working hours",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_varying_hours"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "rubrics": {
+                  "0": "Candidate is not comfortable with varying working hours.",
+                  "1": "Candidate must be comfortable with varying working hours."
+                }
+              }
+            }
+          },
+          "104": {
+            "content": {
+              "question_text": "Would you be open to relocation if needed?",
+              "user_prompt": "Pass: Candidate must be comfortable with relocation or is present in the same office | Fail: Candidate will not be comfortable with relocation",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_relocation"
+            },
+            "control": {
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "rubrics": {
+                  "0": "Candidate will not be comfortable with relocation.",
+                  "1": "Candidate must be comfortable with relocation or is present in the same office."
+                }
+              }
+            }
+          },
+          "105": {
+            "content": {
+              "question_text": "If offered the position, what would be your earliest start date?",
+              "user_prompt": "Pass: Candidate start date must not be greater than 60 days | Fail: Candidate start date is more than 60 days",
+              "delivery_mode": "verbatim",
+              "memory_key": "ko_start_date"
+            },
+            "control": {
+              "criticality": "high",
+              "retry_policy": {
+                "max_retries": 1
+              },
+              "time_constraints": {
+                "max_duration_seconds": 90
+              },
+              "followup": {
+                "type": "generative",
+                "follow_up_list": [],
+                "max_followups": 1,
+                "rubrics": {
+                  "0": "Candidate start date is more than 60 days.",
+                  "1": "Candidate start date must not be greater than 60 days."
+                }
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_intro_roleplay": {
+      "module_name": "Role Play Section Introduction",
+      "type": "connector",
+      "module_type": "section_introduction",
+      "delivery": {
+        "content": "Next, we will do a short role-play based on a real situation.",
+        "delivery_mode": "stylistic"
+      }
+    },
+    "node_roleplay": {
+      "module_name": "Restaurant Voucher Dispute Role Play",
+      "type": "module",
+      "module_type": "role_play",
+      "config": {
+        "content_standard": "SHL_verified",
+        "questions": {
+          "RP_0007": {
+            "content": {
+              "scenario_id": "RP_0007",
+              "front_end_instructions": "Voucher Dispute — Magnolia's Restaurant\n\nScenario: You are a waiter at Magnolia's, a busy casual restaurant. A regular female customer has just finished her meal and, when you bring the bill, she presents a promotional voucher and asks you to apply it.\n\nOn reviewing the situation, you realise:\n• She ordered the 3-course menu — the voucher is valid only for the 2-course set menu\n• She did not present the voucher before ordering — policy requires it to be shown upfront\n• Per policy, the voucher cannot be applied without management approval\n\nVoucher Policy (know this before you begin):\n• Valid only for the 2-course set menu\n• Must be presented before ordering\n• Cannot be applied to any other menu\n• Valid only within the stated time period\n• Any exceptions require management approval\n\nYour objectives as the waiter:\nStep 1: Greet and receive — Accept the voucher professionally and review it calmly before responding.\nStep 2: Explain the issue empathetically — Inform the customer clearly but kindly that the voucher cannot be applied because it is for the 2-course set menu and must be presented before ordering. Do not be dismissive or blunt.\nStep 3: Acknowledge her perspective — Listen to her arguments. Show you understand her frustration without agreeing to override policy.\nStep 4: Hold the policy firmly but respectfully — You cannot apply the voucher or discount two of her three courses without management approval. Maintain this boundary while validating her feelings.\nStep 5: Manage expectations — If she raises reasonable points you cannot resolve yourself, acknowledge the limitation of your authority honestly rather than dismissing her.\nStep 6: Escalate appropriately — If the customer requests to speak to a manager after a sustained discussion, agree promptly and professionally. Do not offer the manager immediately as a first response.\nStep 7: Close warmly — Whether escalating or resolving, maintain a positive tone and ensure the customer feels heard, even if the voucher cannot be applied.\n\nKey behaviours to demonstrate: empathy, clear communication, policy knowledge, emotional composure, professional judgement on when to escalate."
+            },
+            "control": {
+              "flag_wait": true,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+                "max_retries": 5,
+                "retry_prompt": ""
+              },
+              "time_constraints": {
+                "max_duration_seconds": 600
+              },
+              "followup": {
+                "type": "generative_bounded",
+                "follow_up_list": [],
+                "max_followups": 2,
+                "boundary_prompt": "",
+                "rubrics": {}
+              }
+            }
+          }
+        },
+        "faq": null
+      }
+    },
+    "node_closing": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+        "content": "That brings us to the end of this interview. Thank you for taking the time to answer these questions and complete the role-play. Your responses will be reviewed and the hiring team will reach out with an update on next steps.",
+        "delivery_mode": "stylistic"
+      }
+    }
+  },
+  "edges": [
+    {
+      "from": "node_opening",
+      "to": "node_intro_knockout",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_knockout",
+      "to": "node_knockout",
+      "decision_points": [
+        {
+          "content": [
+            "101",
+            "102"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_knockout",
+      "to": "node_intro_roleplay",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "QUALIFIED"
+        }
+      ]
+    },
+    {
+      "from": "node_intro_roleplay",
+      "to": "node_roleplay",
+      "decision_points": [
+        {
+          "content": [
+            "RP_0007"
+          ],
+          "label": "DEFAULT"
+        }
+      ]
+    },
+    {
+      "from": "node_roleplay",
+      "to": "node_closing",
+      "decision_points": [
+        {
+          "content": [],
+          "label": "DEFAULT"
+        }
+      ]
+    }
+  ]
+}

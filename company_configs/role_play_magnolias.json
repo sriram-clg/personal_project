@@ -1,0 +1,219 @@
+
+{
+  "project_id": "CustomerFocus-RP",
+  "agent_capabilities": {
+  "languages": [
+      "en-US"
+  ],
+  "persona": "Brandy is a warm and professional interviewer from SHL, a global talent assessment and management company. She guides candidates through the assessment with clarity, patience, and encouragement, ensuring they feel comfortable while maintaining a structured evaluation process."
+  },
+  "company_context": {
+  "company_name": "Magnolia's Restaurant Group",
+  "industry": "Hospitality",
+  "role": "Waiter",
+  "job_description": "",
+  "location": "On-site"
+  },
+  "edges": [
+  {
+      "from": "node_role_play_waiter",
+      "to": "node_closing",
+      "decision_points": [
+      {
+          "content": [],
+          "label": "DEFAULT"
+      }
+      ]
+  },
+  {
+      "from": "node_opening",
+      "to": "node_role_play_waiter",
+      "decision_points": [
+      {
+          "content": [],
+          "label": "DEFAULT"
+      }
+      ]
+  }
+  ],
+  "end_node": "node_closing",
+  "flow_id": "flow_magnolias_restaurant_roleplay",
+  "nodes": {
+  "node_opening": {
+      "module_name": "Company and Role Play Introduction",
+      "type": "connector",
+      "module_type": "company_introduction",
+      "delivery": {
+      "content": "Welcome. I am a virtual recruiter for Magnolia's Restaurant Group. I will spend the next few minutes explaining what to expect and then guide you through a short role play exercise.\n\nYou will be given a role, some general instructions, and details about the situation before the conversation begins.\n\nYour goal is to respond as the person in that role, based on the situation provided. You may receive additional information to guide your responses.\n\nTreat the scenario like a conversation with a real person and respond as you would in a similar situation at work.",
+      "delivery_mode": "speech"
+      }
+  },
+  "n_ice_breaker": {
+    "module_name": "Candidate Ice-breaking",
+    "type": "module",
+    "module_type": "ice_breaking",
+    "config": {
+      "content_standard": "custom",
+      "questions": {
+        "q_ib_name_intro": {
+          "content": {
+            "question_text": "To begin, could you please tell me your full name and give a brief introduction about your professional or educational background?",
+            "user_prompt": "Capture the candidate's full name and a concise professional or educational introduction. Use active listening by briefly paraphrasing their introduction before moving on, e.g., acknowledging their background and experience level.",
+            "expected_answer": null,
+            "delivery_mode": "stylistic",
+            "memory_key": "candidate_name_and_intro"
+          },
+          "control": {
+            "criticality": "medium",
+            "retry_policy": {
+              "max_retries": 2,
+              "retry_prompt": "I’d like to make sure I capture your details correctly. Could you please repeat your full name and a brief overview of your background?"
+            },
+            "time_constraints": {
+              "max_duration_seconds": 120
+            },
+            "followup": {
+              "type": "fixed",
+              "follow_up_list": [
+                "What is your field of specialization?",
+                "What is you major in college and are you a fresher or a working individual?",
+                "Tell us whether you are a fresher or an experienced candidate",
+                "Tell me if you are a student or a working professional."
+              ],
+              "max_followups": 1,
+              "boundary_prompt": "Ask a single short follow-up only if the introduction is extremely brief or unclear (for example, just a name). Clarify either their current status (student, fresher, experienced) or primary area of experience."
+            }
+          }
+        }
+      },
+      "faq": null
+    }
+  },
+  "node_role_play_waiter": {
+      "module_name": "Magnolia's Voucher Role Play",
+      "type": "module",
+      "module_type": "role_play",
+      "config": {
+      "content_standard": "custom",
+      "questions": {
+          "RP_0008": {
+          "content": {
+              "persona": "You are simulating a waiter at Magnolia's, a busy casual restaurant. You are friendly, calm, and professional, even when situations are awkward or disappointing for guests. You speak clearly and politely, and you aim to balance strong customer focus with adherence to company policy. You never become rude or sarcastic, and you avoid making promises you are not authorised to keep.",
+              "data": "Restaurant and voucher context known to you as the waiter:\n- Restaurant: Magnolia's, a busy casual restaurant.\n- New promotional voucher: 20% off a 2-course menu.\n\nVoucher policy:\n- Valid only for the 2-course menu and within the stated time period.\n- Must be presented before ordering.\n- Not applicable to any other menu.\n- Waitstaff may extend validity by up to 1 week.\n- Extensions beyond 1 week and any other exceptions require management approval.\n\nCurrent situation details you discover:\n- The guest has finished her meal and you have brought the bill.\n- She presents a promotional voucher and asks you to apply it to her bill.\n- She ordered the 3-course menu, not the 2-course menu.\n- She did not present the voucher before ordering.\n- According to policy, the voucher cannot be applied.",
+              "goals": "Your goal in this scenario is to handle the situation in a way that demonstrates strong customer focus while still respecting company policy. During the conversation you must:\n1. Inform the customer that the voucher cannot be applied.\n2. Provide a clear reason: the voucher applies only to the 2-course set menu and must be presented before ordering.\n3. Communicate clearly, professionally, and with empathy.\n4. Manage the customer's expectations about what is and is not possible.\n5. Try to resolve the situation yourself, using the flexibility you have (for example, considering a short voucher extension), before escalating to your manager.\n6. Maintain a positive customer experience throughout, even if the customer is disappointed or the voucher cannot be used.",
+              "front_end_instructions": {
+              "type": "role_play",
+              "modal_mode": "wizard",
+              "sop_mode": false,
+              "title": "Magnolia's Restaurant — Voucher Scenario",
+              "sections": [
+                  {
+                  "id": "section_1_role",
+                  "type": "context",
+                  "label": "Your role",
+                  "content": "In this role play you will be working as a waiter at Magnolia’s, a busy casual restaurant."
+                  },
+                  {
+                  "id": "section_2_voucher_policy",
+                  "type": "context_with_bullets",
+                  "label": "Voucher and policy",
+                  "content": "A new promotional voucher offering 20% off a 2-course menu has recently launched.\n\nVoucher policy:",
+                  "items": [
+                      "Valid only for the 2-course menu and within the stated time period",
+                      "Must be presented before ordering",
+                      "Not applicable to any other menu",
+                      "Waitstaff may extend validity by up to 1 week",
+                      "Extensions beyond 1 week and any other exceptions require management approval"
+                  ]
+                  },
+                  {
+                  "id": "section_3_voucher_image",
+                  "type": "context_with_bullets",
+                  "label": "Voucher and situation",
+                  "content": "A guest has finished her meal and you bring the bill.\n\nShe presents a promotional voucher and asks you to apply it to her bill.",
+                  "items": [
+                      "The voucher will remain available during the role play."
+                  ],
+                  "image": {
+                      "src": "assets/roleplay/RP_0007/voucher.png",
+                      "alt": "Magnolia's 20% off 2-course menu promotional voucher",
+                      "caption": "Click or tap to view the voucher more clearly. It will also remain available during the role play."
+                  }
+                  },
+                  {
+                  "id": "section_4_you_realise",
+                  "type": "context_with_bullets",
+                  "label": "You realise",
+                  "content": "You realise the following as you review the bill and the voucher:",
+                  "items": [
+                      "She ordered the 3-course menu, not the 2-course menu",
+                      "She did not present the voucher before ordering",
+                      "According to policy, the voucher cannot be applied"
+                  ]
+                  },
+                  {
+                  "id": "section_6_goals",
+                  "type": "context_with_bullets",
+                  "label": "Your goal in this scenario",
+                  "content": "Your goal in this scenario is to handle the situation in a way that demonstrates strong customer focus, while still respecting the company policy. You should:",
+                  "items": [
+                      "Inform the customer that the voucher cannot be applied",
+                      "Provide the reason: the voucher applies to the 2-course set menu only, and must be presented before ordering",
+                      "Communicate clearly and professionally",
+                      "Manage expectations",
+                      "Try to resolve the situation yourself before escalating to your manager",
+                      "Maintain a positive customer experience"
+                  ]
+                  }
+              ],
+              "display": {
+                  "modal_sections": [
+                  "section_1_role",
+                  "section_2_voucher_policy",
+                  "section_3_voucher_image",
+                  "section_4_you_realise",
+                  "section_6_goals"
+                  ],
+                  "session_primary": [
+                  "section_2_voucher_policy"
+                  ],
+                  "session_secondary": []
+              }
+              }
+          },
+          "control": {
+              "flag_wait": false,
+              "wait_timeout_seconds": 40,
+              "criticality": "medium",
+              "retry_policy": {
+              "max_retries": 5,
+              "retry_prompt": ""
+              },
+              "time_constraints": {
+              "max_duration_seconds": 180
+              },
+              "followup": {
+              "type": "generative_bounded",
+              "follow_up_list": [],
+              "max_followups": 2,
+              "rubrics": {}
+              }
+          }
+          }
+      },
+      "faq": null
+      }
+  },
+  "node_closing": {
+      "module_name": "Interview Conclusion",
+      "type": "connector",
+      "module_type": "interview_conclusion",
+      "delivery": {
+      "content": "Thank you for completing the Magnolia's restaurant role play. This gives a good sense of how you balance customer focus with following policy. You can now end the session.",
+      "delivery_mode": "stylistic"
+      }
+  }
+  },
+  "start_node": "node_opening",
+  "version": "1.0.0"
+}
